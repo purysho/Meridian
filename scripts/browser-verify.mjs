@@ -45,6 +45,28 @@ function check(name, condition, detail = "") {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` — ${detail}` : ""}`);
 }
 
+/**
+ * Evaluate after the page has settled. On a first visit the service worker can
+ * claim the page and trigger the app's controllerchange reload between the
+ * offline pill appearing and the inspection running (seen in Firefox). Retry
+ * once the new document has loaded instead of failing on the navigation.
+ */
+async function evaluateAcrossNavigation(page, fn, arg) {
+  let lastError;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      return await page.evaluate(fn, arg);
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      if (!/Execution context was destroyed|most likely because of a navigation/i.test(message)) throw error;
+      await page.waitForLoadState("load").catch(() => {});
+      await page.waitForSelector("main h1").catch(() => {});
+    }
+  }
+  throw lastError;
+}
+
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json; charset=utf-8",
@@ -108,7 +130,7 @@ try {
   check("no inline style attributes in hosted DOM", (await page.locator("[style]").count()) === 0);
   check("no remote requests during hosted load", externalRequests.length === 0, externalRequests.join(", "));
   await page.waitForFunction(() => Array.from(document.querySelectorAll("#offline-slot *")).some((el) => /Offline ready/i.test(el.textContent || "")), null, { timeout: 15000 }).catch(() => {});
-  const sw = await page.evaluate(async () => {
+  const sw = await evaluateAcrossNavigation(page, async () => {
     const registration = await navigator.serviceWorker.ready;
     const keys = await caches.keys();
     const cache = keys.length ? await caches.open(keys[0]) : null;
