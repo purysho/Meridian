@@ -1,28 +1,65 @@
-# Handoff — Meridian v0.1.0 technical preview
+# Handoff — Meridian v0.1.0 technical preview (MR-RH-001 cumulative)
 
-## Done
+## Current state
 
-- Complete vanilla TypeScript/Vite app, domain engine, storage, standalone build, generated service worker, icons/manifest, Electron shell, docs/README/screenshots.
-- `npm run verify` gate: typecheck, Vitest unit + 10,000-case corpus, production build, 54-check release gate, 23-check independent Python verifier.
-- Production Chromium pass: 35/35 checks (real SW install/cache, offline reload, preview/board/practice/summary, wrong/correct feedback, worksheet/key isolation, print media, JSON/standalone downloads, `file://` standalone with no network, phone overflow, no console/page/CSP errors).
-- `scripts/make_release.py` builds static/source ZIPs, standalone sample, GitHub Desktop upload ZIP and checksums.
-- Mosaic-style README with live demo at `https://purysho.github.io/Meridian/`, one-click installer badge buttons targeting `purysho/Meridian` release assets, and repo About copy in `docs/GITHUB-REPO-SETTINGS.md`.
-- `electron-builder.yml` and `.github/workflows/release.yml` produce `Meridian-Windows-Setup.exe`, `Meridian-macOS.dmg`, `Meridian-Linux.AppImage` and `SHA256SUMS.txt` on native runners; a manual run from `main` or a `v0.1.0` tag publishes the Release that activates the README buttons.
+- **Source candidate:** complete vanilla TypeScript/Vite app, deterministic domain engine, PWA/service worker, standalone HTML, Electron shell, native installer workflow, tests, docs and workflows. Version remains **0.1.0 technical preview**; engine rules remain `MR-GEN-1` / `MR-MARK-1` / `MR-CONTENT-1` / `MR-ACT-1`.
+- **Public historical state (rechecked 30 December 2026):** `purysho/Meridian`; GitHub Pages <https://purysho.github.io/Meridian/> live (HTTP 200, Pages run `52692348889`); [`v0.1.0`](https://github.com/purysho/Meridian/releases/tag/v0.1.0) published with Windows setup, macOS DMG, Linux AppImage and installer `SHA256SUMS.txt` (installer run `52692741095`). The tag is at `24e1e3515568`. This workspace did **not** push, tag, release, deploy or sign anything.
+- **Public vs repository downloads:** Release assets are the three installers plus installer `SHA256SUMS.txt`. The committed `release/` folder holds static ZIP, standalone sample HTML, source ZIP, `RELEASE-MANIFEST.json` and its own `SHA256SUMS.txt`. They are different artifact sets and checksum files.
+- **GitHub Desktop ZIP:** the absent public file and broken README link were removed. It is now an owner-only local bundle built with `python3 scripts/make_release.py --github-desktop`, git-ignored and not linked publicly.
+- **Repository About description:** still empty at the last API check; paste-ready copy is in `docs/GITHUB-REPO-SETTINGS.md`.
+
+## Done in this hardening pass
+
+- Reconciled `README.md`, `docs/RELEASE.md`, `docs/GITHUB-REPO-SETTINGS.md`, `docs/TRACEABILITY.md`, `docs/B09-EDUCATOR-REVIEW-PACK.md`, `docs/HELP.md` and this handoff with real state, counts and limits. Added `docs/RELEASE_HARDENING.md` (R01–R10, matrix, manual checks, blockers).
+- Restored the documented browser suite: declared exact `playwright` devDependency `1.56.1`, added `npm run test:browser` and `npm run test:browser:firefox`. `scripts/browser-verify.mjs` now records the browser version, supports Chromium/Firefox/WebKit selectors, uses explicit timeouts, and adds preview focus/accessible-name checks, support disclosure, malformed recipe/tampered JSON/unknown-version refusal, valid JSON/recipe round-trip, IndexedDB save/reload/clear-all, 320 px and simulated 200% zoom layouts, and Chromium-only A4 PDF generation. Evidence paths: `docs/release-evidence/browser-verification.json` (Chromium) and `browser-verification-firefox.json` (Firefox, only when actually run).
+- Added `.github/workflows/verify.yml` with `npm run verify` plus separate Chromium and Firefox browser jobs on push/PR/manual dispatch; uploads evidence, never publishes. **Not yet triggered remotely** because there is no push authority here.
+- **Actual Chromium result:** 52/52 checks passed in Playwright Chromium `141.0.7390.37` against the production `dist/`; screenshots refreshed in `docs/screenshots/` (including `home-320.png` and `preview-zoom-200.png`).
+- **Firefox:** NOT RUN in this workspace. Two Linux compute jobs for Firefox failed on the service before producing evidence; do not claim Firefox passed. Run `npm run test:browser:firefox` locally or via the new CI workflow.
+- Added `scripts/verify-installer-artifacts.mjs` with `--single`, `--finalize`, `--check`, `--self-test`: expected filename, size band, SHA-256 manifest and exact release-set checks. Wired per-runner and release-job checks into `.github/workflows/release.yml`; added 8 self-tests to `npm run verify` (8/8 passed).
+- Added five pinned golden compatibility cases (`tests/fixtures/golden-fixtures.json`, `tests/golden.test.ts`) covering canonical digest, envelope hash and answer lines; no engine rule version changed.
+- Added deterministic B09 review packs and keys under `docs/b09-review/` (levels 1–3, seeds 20261230–20261232) generated by `tests/review-pack.test.ts`; review checklist/template in `docs/B09-EDUCATOR-REVIEW-PACK.md`.
+- Made the GitHub Desktop bundle opt-in in `scripts/make_release.py`; removed the stale committed bundle; repository archives and manifest/checksums rebuilt for the current source candidate.
+
+## Verification (final commands)
+
+- `npm run verify`: see final run results in `docs/RELEASE_HARDENING.md` §3 — typecheck, 54 Vitest tests (8 files), production build, 54 release checks, 23 independent Python checks, installer self-test 8/8.
+- `npm run test:browser`: 52/52 in Chromium `141.0.7390.37`.
+- `npm run test:browser:firefox`: NOT RUN (compute service failure; no evidence file).
+- `python3 scripts/make_release.py`: rebuilt `release/` artifacts, `SHA256SUMS.txt` and `RELEASE-MANIFEST.json` after the final doc edits. Verify current hashes from those files rather than copying stale numbers.
+
+## R01–R10 status
+
+| ID | Status |
+| --- | --- |
+| R01 Docs reconciliation | Done in source candidate; needs owner commit/push |
+| R02 Missing GitHub Desktop ZIP link | Done in source candidate; link removed, bundle local/opt-in |
+| R03 Browser command/reproducibility | Chromium PASS 52/52; Firefox NOT RUN; CI workflow added |
+| R04 Release/archive integrity | Done in source candidate (`verify` + rebuilt archives) |
+| R05 Cross-browser/accessibility/platform | PARTIAL: Chromium covered; Firefox/WebKit/mobile/real zoom/screen readers/manual prints NOT RUN |
+| R06 Requirement-level traceability | BLOCKED (mapping): MR-SRS-001 and original MR-F/N/T/G definitions/fixtures unavailable; capability map only |
+| R07 Installer completeness/claims | Gate implemented and self-tested 8/8; unsigned/ad-hoc claims accurate; target-OS launch not run |
+| R08 Independent educator review | HUMAN GATE — not done; materials prepared only |
+| R09 Pilot/naming-rights/v1.0 | HUMAN/OWNER GATE — not done |
+| R10 Native install/launch/uninstall, signing/notarisation | OWNER/TARGET-DEVICE GATE — not run; checklist in `docs/RELEASE_HARDENING.md` §6 |
 
 ## Unfinished / owner-gated
 
-- **Desktop one-click buttons:** README buttons are wired to `https://github.com/purysho/Meridian/releases/latest/download/…`, but no Release exists yet. Push `main`, then run **Actions → Build desktop installers → Run workflow** (or push a `v0.1.0` tag) and verify all four assets and `SHA256SUMS.txt`. Installers are unsigned/ad-hoc signed and were not launched on Windows/macOS target desktops; a local Linux AppImage build is tested in CI/workspace only as packaging evidence. Run the installers on each target OS and sign them before wider public distribution.
-- Publish/deploy only when the owner explicitly asks. No push, tag, release, Pages deployment or external communication has been done.
-- Browser verification ran in Chromium only; Firefox/Safari and real screen-reader testing remain open.
-- Not teacher-reviewed, piloted, signed or v1.0.
+1. **Traceability blocker:** supply `MR-SRS-001` and any original MR-G01–G48 fixtures to complete ID-level mapping. Do not invent requirement definitions.
+2. **Cross-browser/accessibility:** run Firefox via `verify.yml` or locally, then WebKit/Safari, physical mobile/tablet, real 200% browser zoom, keyboard-only completion, screen readers, Letter/multi-map/greyscale prints, storage-blocked and concurrent-write scenarios. Manual steps are in `docs/RELEASE_HARDENING.md` §6.
+3. **Target-OS installers:** run install/launch/uninstall and checksum verification on Windows x64, macOS Intel + Apple silicon and Linux x64; inspect actual macOS DMG slices. Installers remain unsigned or ad-hoc signed; do not describe them as signed, audited, classroom-tested or v1.0. Signing/notarisation needs owner certificates via host secrets — never commit them.
+4. **B09 human gates:** independent educator review, optional consented anonymous pilot, naming/rights wording, and v1.0 decision. No teacher review, pilot or v1.0 claim exists.
+5. **Publication (owner only):** paste About description, commit/push `main`, confirm **Deploy PWA to GitHub Pages** and **Verify (tests and browsers)** pass. If executable content changes and the owner wants it published, bump consistently to a new patch version (for example `0.1.1`) and publish that; **never replace `v0.1.0` binaries silently**. The README buttons follow `releases/latest`.
 
-## Rebuild
+## Rebuild / reproduce
 
 ```bash
-npm ci && npm run verify
-python3 scripts/make_release.py
-# optional desktop archives
-npm run desktop:package all && python3 scripts/make_release.py --desktop
+npm ci
+npm run verify
+npx playwright install chromium firefox      # on bare Debian, install-deps first
+npm run build
+npm run test:browser
+npm run test:browser:firefox
+python3 scripts/make_release.py              # add --github-desktop only for the local owner-only bundle
 ```
 
-See `docs/RELEASE.md`, `docs/TRACEABILITY.md` and `docs/release-evidence/` for evidence.
+See `docs/RELEASE_HARDENING.md`, `docs/RELEASE.md`, `docs/TRACEABILITY.md`, `docs/B09-EDUCATOR-REVIEW-PACK.md` and `docs/release-evidence/` for evidence and manual gates.

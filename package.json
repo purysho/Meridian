@@ -27,20 +27,24 @@
     "build:standalone": "vite build --config vite.standalone.config.ts && node scripts/inline-standalone.mjs",
     "build": "npm run build:standalone && vite build && node scripts/postbuild.mjs",
     "test:release": "node scripts/verify-release.mjs",
+    "test:installers": "node scripts/verify-installer-artifacts.mjs --self-test",
     "test:independent": "python3 scripts/independent_verify.py",
+    "test:browser": "node scripts/browser-verify.mjs",
+    "test:browser:firefox": "node scripts/browser-verify.mjs --browser=firefox",
     "icons": "python3 scripts/make-icons.py",
     "desktop:run": "npm run build && electron desktop/main.cjs",
     "desktop:build": "npm run build && electron-builder --publish never",
     "desktop:package": "node scripts/package-desktop.mjs all",
     "test:desktop": "electron desktop/stage/main.cjs --smoke-test",
     "release:archives": "python3 scripts/make_release.py",
-    "verify": "npm run typecheck && npm run test && npm run build && npm run test:release && npm run test:independent"
+    "verify": "npm run typecheck && npm run test && npm run build && npm run test:release && npm run test:independent && npm run test:installers"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
     "@types/node": "^24.0.0",
     "electron": "^45.8.3",
     "electron-builder": "26.18.0",
+    "playwright": "1.56.1",
     "typescript": "^5.9.0",
     "vite": "^7.0.0",
     "vitest": "^4.0.0"

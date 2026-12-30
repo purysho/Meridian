@@ -1,0 +1,301 @@
+{
+  "title": "Level 3 · Challenge (all five skills, 15 questions)",
+  "note": "Original fictional Meridian activity generated for independent educator review. Not classroom-tested or teacher-approved. Open the activity JSON in Meridian via Library > Choose JSON file, or print from the preview once opened.",
+  "digest": "45790ead7bdda8c60024beb424a2fcb27d784ec75e96a6b221ba66f66f61c0de",
+  "config": {
+    "generator": "MR-GEN-1",
+    "marking": "MR-MARK-1",
+    "content": "MR-CONTENT-1",
+    "seed": 20261232,
+    "level": 3,
+    "skills": [
+      "grid",
+      "compass",
+      "bearing",
+      "scale",
+      "distance"
+    ],
+    "count": 15
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "skill": "Grid references",
+      "kind": "locate6",
+      "prompt": "Select the small square identified by 723466.",
+      "expected": {
+        "kind": "grid",
+        "format": 6,
+        "value": "723466"
+      },
+      "answerLine": "723466",
+      "explanation": [
+        "Small square 723466 starts at its south-west corner.",
+        "Imagine splitting that square into 10 equal columns and 10 equal rows. Count tenths east from the west edge: 3. Count tenths north from the south edge: 6.",
+        "The revealed small square has its south-west corner at local grid (430, 560) and covers 10 × 10 ticks; the landmark anchor dot sits at its centre."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q02",
+      "skill": "Compass directions",
+      "kind": "compass",
+      "prompt": "In which compass direction is Brook Garden (E) from Maple Park (D)?",
+      "expected": {
+        "kind": "compass",
+        "value": "NW"
+      },
+      "answerLine": "NW · North-west",
+      "explanation": [
+        "Start at D, Maple Park, and face north (up on the map).",
+        "Move from D to E: 200 ticks west and 200 ticks north.",
+        "That arrow points north-west. Answer: NW (North-west)."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q03",
+      "skill": "Bearings",
+      "kind": "bearing",
+      "prompt": "Start at Hazel Market (A). What is the three-figure grid bearing of Cedar School (F) from Hazel Market (A)? Give the answer to the nearest degree (within 2° is accepted).",
+      "expected": {
+        "kind": "bearing",
+        "degrees": 217,
+        "tolerance": 2
+      },
+      "answerLine": "217° (within 2° accepted)",
+      "explanation": [
+        "Start at A and draw the north ray straight up. The bearing turns clockwise from that ray to the line towards F.",
+        "The line from A to F goes 300 ticks west and 400 ticks south.",
+        "On this map's grid, that direction has the certified three-figure grid bearing 217°. The key uses the exact whole degree; practice answers within 2° are accepted."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q04",
+      "skill": "Scale",
+      "kind": "ratio_ground",
+      "prompt": "In a separate paper-map example at a scale of 1:10,000, a line measures 3 cm. What ground distance is this in kilometres? Give the answer to 2 decimal places.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 30,
+        "places": 2,
+        "unit": "km",
+        "display": "0.30 km"
+      },
+      "answerLine": "0.30 km",
+      "explanation": [
+        "A ratio scale of 1:10,000 means 1 unit on the paper represents 10,000 of the same units on the ground.",
+        "3 cm × 10,000 = 30,000 cm.",
+        "Convert to the requested unit: 30,000 cm ÷ 100,000 = 0.30 km. Answer: 0.30 km."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q05",
+      "skill": "Distance",
+      "kind": "distance",
+      "prompt": "What is the straight-line ground distance from Hill Library (B) to Cedar School (F)? Give the answer in kilometres to the nearest 0.1 km.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 8,
+        "places": 1,
+        "unit": "km",
+        "display": "0.8 km"
+      },
+      "answerLine": "0.8 km",
+      "explanation": [
+        "Start at B and join the anchor dots at B and F with one straight line.",
+        "The change is 300 ticks east–west and 300 ticks north–south. Using Pythagoras, the squared tick length is 300² + 300² = 180000.",
+        "Using the scale 1 grid square (100 ticks) = 200 m: √180000 × 200 ÷ 100 metres ≈ 848.53 m. Applying the requested rounding gives 0.8 km."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q06",
+      "skill": "Grid references",
+      "kind": "locate6",
+      "prompt": "Select the small square identified by 594533.",
+      "expected": {
+        "kind": "grid",
+        "format": 6,
+        "value": "594533"
+      },
+      "answerLine": "594533",
+      "explanation": [
+        "Small square 594533 starts at its south-west corner.",
+        "Imagine splitting that square into 10 equal columns and 10 equal rows. Count tenths east from the west edge: 4. Count tenths north from the south edge: 3.",
+        "The revealed small square has its south-west corner at local grid (140, 430) and covers 10 × 10 ticks; the landmark anchor dot sits at its centre."
+      ],
+      "mapId": "M02"
+    },
+    {
+      "id": "Q07",
+      "skill": "Compass directions",
+      "kind": "compass",
+      "prompt": "In which compass direction is Stone Hall (F) from Brook Garden (A)?",
+      "expected": {
+        "kind": "compass",
+        "value": "SE"
+      },
+      "answerLine": "SE · South-east",
+      "explanation": [
+        "Start at A, Brook Garden, and face north (up on the map).",
+        "Move from A to F: 400 ticks east and 300 ticks south.",
+        "That arrow points south-east. Answer: SE (South-east)."
+      ],
+      "mapId": "M02"
+    },
+    {
+      "id": "Q08",
+      "skill": "Bearings",
+      "kind": "bearing",
+      "prompt": "Start at Hazel Market (E). What is the three-figure grid bearing of Hill Library (C) from Hazel Market (E)? Give the answer to the nearest degree (within 2° is accepted).",
+      "expected": {
+        "kind": "bearing",
+        "degrees": 27,
+        "tolerance": 2
+      },
+      "answerLine": "027° (within 2° accepted)",
+      "explanation": [
+        "Start at E and draw the north ray straight up. The bearing turns clockwise from that ray to the line towards C.",
+        "The line from E to C goes 100 ticks east and 200 ticks north.",
+        "On this map's grid, that direction has the certified three-figure grid bearing 027°. The key uses the exact whole degree; practice answers within 2° are accepted."
+      ],
+      "mapId": "M02"
+    },
+    {
+      "id": "Q09",
+      "skill": "Scale",
+      "kind": "ratio_map",
+      "prompt": "On a separate paper map at a scale of 1:10,000, the ground distance is 750 m. How many centimetres long is the line on that paper map? Give the answer to 1 decimal place.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 75,
+        "places": 1,
+        "unit": "cm",
+        "display": "7.5 cm"
+      },
+      "answerLine": "7.5 cm",
+      "explanation": [
+        "First make the units the same. 750 m = 75,000 cm.",
+        "At 1:10,000, the paper length is the ground length divided by 10,000.",
+        "75,000 cm ÷ 10,000 = 7.5 cm."
+      ],
+      "mapId": "M02"
+    },
+    {
+      "id": "Q10",
+      "skill": "Distance",
+      "kind": "distance",
+      "prompt": "What is the straight-line ground distance from Cedar School (B) to Stone Hall (F)? Give the answer in kilometres to the nearest 0.1 km.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 42,
+        "places": 1,
+        "unit": "km",
+        "display": "4.2 km"
+      },
+      "answerLine": "4.2 km",
+      "explanation": [
+        "Start at B and join the anchor dots at B and F with one straight line.",
+        "The change is 300 ticks east–west and 300 ticks north–south. Using Pythagoras, the squared tick length is 300² + 300² = 180000.",
+        "Using the scale 1 grid square (100 ticks) = 1000 m: √180000 × 1000 ÷ 100 metres ≈ 4242.64 m. Applying the requested rounding gives 4.2 km."
+      ],
+      "mapId": "M02"
+    },
+    {
+      "id": "Q11",
+      "skill": "Grid references",
+      "kind": "locate6",
+      "prompt": "Select the small square identified by 125842.",
+      "expected": {
+        "kind": "grid",
+        "format": 6,
+        "value": "125842"
+      },
+      "answerLine": "125842",
+      "explanation": [
+        "Small square 125842 starts at its south-west corner.",
+        "Imagine splitting that square into 10 equal columns and 10 equal rows. Count tenths east from the west edge: 5. Count tenths north from the south edge: 2.",
+        "The revealed small square has its south-west corner at local grid (350, 120) and covers 10 × 10 ticks; the landmark anchor dot sits at its centre."
+      ],
+      "mapId": "M03"
+    },
+    {
+      "id": "Q12",
+      "skill": "Compass directions",
+      "kind": "compass",
+      "prompt": "In which compass direction is Oak School (E) from Fern Park (D)?",
+      "expected": {
+        "kind": "compass",
+        "value": "NW"
+      },
+      "answerLine": "NW · North-west",
+      "explanation": [
+        "Start at D, Fern Park, and face north (up on the map).",
+        "Move from D to E: 300 ticks west and 200 ticks north.",
+        "That arrow points north-west. Answer: NW (North-west)."
+      ],
+      "mapId": "M03"
+    },
+    {
+      "id": "Q13",
+      "skill": "Bearings",
+      "kind": "bearing",
+      "prompt": "Start at Oak School (E). What is the three-figure grid bearing of Wind Tower (B) from Oak School (E)? Give the answer to the nearest degree (within 2° is accepted).",
+      "expected": {
+        "kind": "bearing",
+        "degrees": 207,
+        "tolerance": 2
+      },
+      "answerLine": "207° (within 2° accepted)",
+      "explanation": [
+        "Start at E and draw the north ray straight up. The bearing turns clockwise from that ray to the line towards B.",
+        "The line from E to B goes 100 ticks west and 200 ticks south.",
+        "On this map's grid, that direction has the certified three-figure grid bearing 207°. The key uses the exact whole degree; practice answers within 2° are accepted."
+      ],
+      "mapId": "M03"
+    },
+    {
+      "id": "Q14",
+      "skill": "Scale",
+      "kind": "ratio_map",
+      "prompt": "On a separate paper map at a scale of 1:50,000, the ground distance is 500 m. How many centimetres long is the line on that paper map? Give the answer to 1 decimal place.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 10,
+        "places": 1,
+        "unit": "cm",
+        "display": "1.0 cm"
+      },
+      "answerLine": "1.0 cm",
+      "explanation": [
+        "First make the units the same. 500 m = 50,000 cm.",
+        "At 1:50,000, the paper length is the ground length divided by 50,000.",
+        "50,000 cm ÷ 50,000 = 1.0 cm."
+      ],
+      "mapId": "M03"
+    },
+    {
+      "id": "Q15",
+      "skill": "Distance",
+      "kind": "distance",
+      "prompt": "What is the straight-line ground distance from Wind Tower (B) to Birch Library (F)? Give the answer in kilometres to the nearest 0.1 km.",
+      "expected": {
+        "kind": "quantity",
+        "scaled": 85,
+        "places": 1,
+        "unit": "km",
+        "display": "8.5 km"
+      },
+      "answerLine": "8.5 km",
+      "explanation": [
+        "Start at B and join the anchor dots at B and F with one straight line.",
+        "The change is 300 ticks east–west and 300 ticks north–south. Using Pythagoras, the squared tick length is 300² + 300² = 180000.",
+        "Using the scale 1 grid square (100 ticks) = 2000 m: √180000 × 2000 ÷ 100 metres ≈ 8485.28 m. Applying the requested rounding gives 8.5 km."
+      ],
+      "mapId": "M03"
+    }
+  ]
+}

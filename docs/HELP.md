@@ -46,4 +46,11 @@
 - **Library unavailable:** storage may be blocked in private windows. Everything else, including standalone files, still works.
 - **Desktop:** builds are unsigned technical previews; see the README status before installing.
 
+## Status and verification
+
+- This is **v0.1.0 technical preview**. Fictional maps only — not for real navigation, survey work or high-stakes assessment.
+- Automated tests, release checks and the Chromium production browser suite are run with `npm run verify` and `npm run test:browser`. Current counts and evidence are in [docs/RELEASE_HARDENING.md](RELEASE_HARDENING.md) and [docs/release-evidence/](release-evidence/); do not assume results for browsers or systems that were not run.
+- Firefox, Safari/WebKit, physical mobile devices, keyboard-only completion, screen readers and native Windows/macOS/Linux installer launches remain manual checks. Manual steps are in [RELEASE_HARDENING.md](RELEASE_HARDENING.md#manual-target-device-checks-mr-r10).
+- Installers are unsigned or ad-hoc signed and may trigger SmartScreen/Gatekeeper warnings. Meridian has not been teacher-reviewed, classroom-piloted, signed or approved as v1.0.
+
 Version 0.1.0 technical preview. Fictional maps only — not for real navigation.

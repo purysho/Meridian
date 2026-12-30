@@ -1,10 +1,12 @@
 {
   "script": "scripts/browser-verify.mjs",
-  "browser": "Playwright Chromium (headless)",
+  "browser": "Playwright chromium (headless)",
+  "browserName": "chromium",
+  "browserVersion": "141.0.7390.37",
   "baseUrl": "local static server for dist/ on 127.0.0.1",
-  "note": "Fresh production build. Includes real service-worker install, offline reload, file:// standalone run, downloads and print-media checks.",
-  "passed": 35,
-  "total": 35,
+  "note": "Fresh production build. Includes real service-worker install, offline reload, file:// standalone run, downloads, print-media checks, import validation, library persistence, support disclosure and narrow/zoom layouts. A4 PDFs generated with Chromium page.pdf.",
+  "passed": 52,
+  "total": 52,
   "ok": true,
   "checks": [
     {
@@ -73,6 +75,16 @@
       "detail": ""
     },
     {
+      "name": "route change moves focus into the main heading",
+      "ok": true,
+      "detail": "{\"tag\":\"H1\",\"inMain\":true,\"text\":\"Grid references + Compass directions + Bearings + Scale + Di\"}"
+    },
+    {
+      "name": "visible preview controls have accessible names",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "board reveals the certified answer",
       "ok": true,
       "detail": ""
@@ -103,6 +115,11 @@
       "detail": "Grid references + Compass directions + Bearings + Scale + Distance · Level 2 Level 2 · Developing · 5 questions · seed "
     },
     {
+      "name": "corrected first answer stays recorded as not independent",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "worksheet route uses print body class",
       "ok": true,
       "detail": ""
@@ -126,6 +143,11 @@
       "name": "worksheet and key URLs are distinct",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "A4 worksheet and answer-key PDFs are generated separately",
+      "ok": true,
+      "detail": "94613 / 254736 bytes"
     },
     {
       "name": "activity JSON download has the expected filename and digest",
@@ -166,6 +188,71 @@
       "name": "home has no horizontal overflow at 390 px",
       "ok": true,
       "detail": "{\"scroll\":390,\"inner\":390}"
+    },
+    {
+      "name": "320 CSS px home and preview avoid horizontal overflow",
+      "ok": true,
+      "detail": "{\"narrowHome\":{\"scroll\":320,\"inner\":320},\"narrowPreview\":{\"scroll\":320,\"inner\":320}}"
+    },
+    {
+      "name": "half-width viewport (simulated 200% zoom) avoids horizontal overflow",
+      "ok": true,
+      "detail": "{\"scroll\":683,\"inner\":683}"
+    },
+    {
+      "name": "hint is shown after asking for one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hinted correct answer is reported as supported, not independent",
+      "ok": true,
+      "detail": "0; 0Independent, correct | 0Independent, not yet correct | 1Supported, correct | 0Supported, not yet correct | 4Solution shown | 0Skipped | 0Not attempted; After any number of tries, 1 of 5 questions are currently correct. 0 questions were corrected after a first wrong answer; 5 questions involved a hint, tool or shown solution."
+    },
+    {
+      "name": "summary keeps hint disclosure visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "saved pack survives a reload in IndexedDB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed MR1 recipe is refused with a visible message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "altered digest JSON is refused and does not open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown generator version JSON is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unmodified activity JSON reopens the identical digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MR1 recipe regenerates the identical digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clear-all removes saved packs and attempts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "regression flow made no page/console errors or external requests",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "hosted flow produced no page errors",

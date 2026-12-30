@@ -1,0 +1,107 @@
+{
+  "title": "Level 1 · Foundations (grid + compass, 5 questions)",
+  "note": "Original fictional Meridian activity generated for independent educator review. Not classroom-tested or teacher-approved. Open the activity JSON in Meridian via Library > Choose JSON file, or print from the preview once opened.",
+  "digest": "81a86d1163415eb3cae1c375b5a4c9845c7823db737105fcdaec6d8ab3a31dcb",
+  "config": {
+    "generator": "MR-GEN-1",
+    "marking": "MR-MARK-1",
+    "content": "MR-CONTENT-1",
+    "seed": 20261230,
+    "level": 1,
+    "skills": [
+      "grid",
+      "compass"
+    ],
+    "count": 5
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "skill": "Grid references",
+      "kind": "locate4",
+      "prompt": "Select grid square 7560.",
+      "expected": {
+        "kind": "grid",
+        "format": 4,
+        "value": "7560"
+      },
+      "answerLine": "7560",
+      "explanation": [
+        "Grid square 7560 starts at its south-west corner.",
+        "Read the vertical grid line at the square's west side for the easting: 75. Then read the horizontal line at its south side for the northing: 60.",
+        "The revealed square has its south-west corner at local grid (100, 300) and covers 100 × 100 ticks."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q02",
+      "skill": "Compass directions",
+      "kind": "compass",
+      "prompt": "In which compass direction is Meadow Market (D) from Reed Library (C)?",
+      "expected": {
+        "kind": "compass",
+        "value": "S"
+      },
+      "answerLine": "S · South",
+      "explanation": [
+        "Start at C, Reed Library, and face north (up on the map).",
+        "Move from C to D: no east or west movement and 200 ticks south.",
+        "That arrow points south. Answer: S (South)."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q03",
+      "skill": "Grid references",
+      "kind": "read4",
+      "prompt": "What is the four-figure grid reference for Beacon Tower (F)?",
+      "expected": {
+        "kind": "grid",
+        "format": 4,
+        "value": "7958"
+      },
+      "answerLine": "7958",
+      "explanation": [
+        "Find the grid square containing the landmark's anchor dot.",
+        "Read the vertical grid line at the square's west side for the easting: 79. Then read the horizontal line at its south side for the northing: 58.",
+        "Put the easting first and keep leading zeros: 79 58 → 7958."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q04",
+      "skill": "Compass directions",
+      "kind": "compass",
+      "prompt": "In which compass direction is Lark Park (A) from Meadow Market (D)?",
+      "expected": {
+        "kind": "compass",
+        "value": "N"
+      },
+      "answerLine": "N · North",
+      "explanation": [
+        "Start at D, Meadow Market, and face north (up on the map).",
+        "Move from D to A: no east or west movement and 500 ticks north.",
+        "That arrow points north. Answer: N (North)."
+      ],
+      "mapId": "M01"
+    },
+    {
+      "id": "Q05",
+      "skill": "Grid references",
+      "kind": "read4",
+      "prompt": "What is the four-figure grid reference for Pine Hall (B)?",
+      "expected": {
+        "kind": "grid",
+        "format": 4,
+        "value": "7760"
+      },
+      "answerLine": "7760",
+      "explanation": [
+        "Find the grid square containing the landmark's anchor dot.",
+        "Read the vertical grid line at the square's west side for the easting: 77. Then read the horizontal line at its south side for the northing: 60.",
+        "Put the easting first and keep leading zeros: 77 60 → 7760."
+      ],
+      "mapId": "M01"
+    }
+  ]
+}

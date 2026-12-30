@@ -13,7 +13,7 @@ A free, local-first geography practice studio by [Oliver Mclennan / Purysho](htt
 
 The Windows installer is one-click: it installs for the current user and creates Desktop and Start menu shortcuts. macOS and Linux builds are not code-signed yet, so the first launch shows a warning — see [Desktop installers](#desktop-installers-windows-macos-linux). Every version will be on the [Releases page](https://github.com/purysho/Meridian/releases).
 
-> **Release status:** the three buttons above point at the `v0.1.0` GitHub Release built by the included installer workflow. If no Release has been published yet they lead to GitHub’s “Not Found” page. Run **Actions → Build desktop installers → Run workflow** on `main` (or push a `v0.1.0` tag) to create the Release and make the buttons live. Until then, the [live demo](https://purysho.github.io/Meridian/) and the [browser/standalone downloads](#other-downloads) work immediately.
+> **Release status:** [`v0.1.0`](https://github.com/purysho/Meridian/releases/tag/v0.1.0) is published as a technical preview. The three buttons above download from the latest GitHub Release: the Windows x64 setup, the macOS DMG (configured universal Intel + Apple silicon) and the Linux x64 AppImage, with `SHA256SUMS.txt` attached on the Releases page. They are unsigned or ad-hoc signed and have not been installed or launched on Windows or macOS by this workspace. The [live demo](https://purysho.github.io/Meridian/) and the [browser/standalone downloads](#other-downloads) work without installing anything.
 
 Meridian builds short, self-marking geography practice from fictional six-by-six local maps. Teachers choose a preset or set skills, level, question count and seed; Meridian generates reproducible maps and questions for grid references, compass directions, three-figure bearings, scale and straight-line distance. It runs entirely on the device: no account, no cloud database, no telemetry and no remote runtime assets.
 
@@ -40,9 +40,9 @@ More: [answer key](docs/screenshots/answer-key-desktop.png) · [help and convent
 - Version: **0.1.0 technical preview** — not v1.0, not teacher-reviewed, not classroom-piloted.
 - Repository: <https://github.com/purysho/Meridian>
 - Public demo: **live** at <https://purysho.github.io/Meridian/>, deployed by `.github/workflows/pages.yml`. If the page looks stale after an update, hard-refresh once (Ctrl/Cmd+Shift+R).
-- `npm run verify` passes: typecheck, 51 unit/generator/marking/standalone/corpus tests, 10,000-case geometry corpus, production build, 54 release checks and 23 independent Python checks.
-- Production Chromium suite passes (35/35) against the built PWA: real service-worker install, offline reload, practice flow, print isolation, downloads, `file://` standalone, phone overflow and screenshots.
-- Desktop installers are built natively by `.github/workflows/release.yml`. No `v0.1.0` Release has been published at the time of writing, so the download buttons above are not live until that workflow runs.
+- `npm run verify` passes: typecheck, 54 automated tests (including five pinned golden digests and generated B09 review packs), the 10,000-case geometry corpus with its independent oracle, production build, 54 release checks, 23 independent Python checks and 8 installer-artifact gate self-tests.
+- Production Chromium suite passes against the built PWA: real service-worker install, offline reload, preview/board/practice/summary, support disclosure, print isolation and A4 PDFs, downloads, `file://` standalone, import/recipe rejection and round-trip, library persistence, 320 px / simulated 200% zoom layouts, phone overflow and screenshots. See [docs/release-evidence/](docs/release-evidence/) for the current results and browser versions; Firefox and WebKit results are recorded in [docs/RELEASE_HARDENING.md](docs/RELEASE_HARDENING.md).
+- Desktop installers are built natively by `.github/workflows/release.yml`; run `52692741095` published `v0.1.0` with Windows, macOS and Linux assets plus `SHA256SUMS.txt`. Its GitHub Release assets are separate from the committed files under `release/`.
 
 ## What Meridian does
 
@@ -61,25 +61,28 @@ Meridian is an installable Progressive Web App. Open the [live demo](https://pur
 
 ### Desktop installers (Windows, macOS, Linux)
 
-The three download buttons at the top point to the latest GitHub Release (`releases/latest/download/…`). They are produced by `.github/workflows/release.yml` on native runners when a version tag such as `v0.1.0` is pushed, or when the workflow is run manually from `main`.
+The three download buttons at the top point to the latest GitHub Release (`releases/latest/download/…`). `v0.1.0` was published by a manual run of `.github/workflows/release.yml` on native runners; a later tag push such as `v0.1.1` does the same, and the tag must match `package.json`’s version. Each build job now refuses a missing, empty or undersized installer and the release job re-verifies every manifest hash and `SHA256SUMS.txt` before publication.
 
-- **Windows** — `Meridian-Windows-Setup.exe` (one-click NSIS installer, per-user, desktop and Start menu shortcuts). It is not code-signed yet, so SmartScreen may show “Windows protected your PC” → **More info → Run anyway**.
-- **macOS** — `Meridian-macOS.dmg` (universal Intel + Apple silicon; ad-hoc signed when no Apple certificate is configured). First launch: right-click the app → **Open**.
-- **Linux** — `Meridian-Linux.AppImage` (x64). Mark it executable once: `chmod +x Meridian-Linux.AppImage`, then double-click or run it.
+- **Windows** — `Meridian-Windows-Setup.exe` (one-click NSIS installer, per-user, desktop and Start menu shortcuts). It is not code-signed yet, so SmartScreen may show “Windows protected your PC”; check the SHA-256 against `SHA256SUMS.txt` before deciding whether to run it. Installation, restart and uninstall on Windows have not been verified here.
+- **macOS** — `Meridian-macOS.dmg` (configured universal Intel + Apple silicon; ad-hoc signed when no Apple certificate is configured). The actual architecture slices have not been independently inspected in this workspace, and launch on either architecture is unverified. Apple’s Gatekeeper will warn until signed and notarised.
+- **Linux** — `Meridian-Linux.AppImage` (x64). Mark it executable once: `chmod +x Meridian-Linux.AppImage`, then double-click or run it. A local `electron-builder --linux AppImage` run on Linux produced the same filename (see [installer-build.json](docs/release-evidence/installer-build.json)); the published binary’s desktop launch is still an owner-device check.
 
 The desktop shell loads the same offline app from a private `meridian://app/` protocol. It uses a sandboxed renderer, context isolation, no Node integration, denied popups/external navigation, only clipboard-write permission, and no network port. Service worker and release metadata are excluded from the package.
 
 Build locally on the matching operating system with `npm run desktop:build`; the output lands in the git-ignored `release/installers/` folder and is never meant to be committed. `npm run desktop:run` launches the shell from a local build. The cross-platform ZIP packager remains available separately through `npm run desktop:package all`.
 
-> **Honest limits:** Windows, macOS and Linux installers have not been launched on their target desktops by this workspace. macOS distribution needs signing/notarisation on a Mac; Windows SmartScreen may warn until signed. Packaging on Linux is not evidence that a Windows or macOS installer runs.
+> **Honest limits:** The published Windows, macOS and Linux installers have not been installed, launched or uninstalled on their target desktops by this workspace, and packaging success on a CI runner is not launch evidence. macOS distribution needs signing/notarisation on a Mac; Windows SmartScreen may warn until signed. Manual target-device steps are in [docs/RELEASE_HARDENING.md](docs/RELEASE_HARDENING.md#manual-target-device-checks-mr-r10).
 
 ## Other downloads
 
+These are files committed in the repository’s [`release/`](release/) folder, **not** GitHub Release assets (the GitHub Release carries the three desktop installers and `SHA256SUMS.txt`):
+
 - [Static site ZIP](release/meridian-0.1.0-static.zip) — upload the extracted `dist/` folder to any HTTPS static host.
 - [Standalone sample lesson](release/meridian-0.1.0-standalone-sample.html) — one self-contained file for `file://`.
-- [Source ZIP](release/meridian-0.1.0-source.zip) — source, tests, scripts, docs and workflows without `node_modules`, `dist` or release archives.
+- [Source ZIP](release/meridian-0.1.0-source.zip) — source, tests, scripts, docs, workflows and review samples without `node_modules`, `dist` or release archives.
 - [SHA-256 checksums](release/SHA256SUMS.txt) · [release manifest](release/RELEASE-MANIFEST.json).
-- [GitHub Desktop upload ZIP](release/meridian-0.1.0-github-desktop.zip) — extract one repository folder, add it in GitHub Desktop, commit and publish. `START-HERE-GITHUB-DESKTOP.txt` inside has the steps.
+
+Worksheets and answer keys are printed from the app; browsers’ **Print → Save as PDF** produces PDFs (Meridian does not generate PDF files directly). The owner-only GitHub Desktop upload bundle is not published or linked here; build it locally with `python3 scripts/make_release.py --github-desktop` as described in the [release guide](docs/RELEASE.md#local-github-desktop-upload-bundle).
 
 ## Data and privacy
 
@@ -97,18 +100,20 @@ npm run preview            # serve the production build (if available)
 npm run desktop:run        # build and launch the Electron shell
 npm run desktop:build      # native installer for the current OS (output: release/installers/)
 npm run test:browser       # Playwright Chromium suite (needs browser install)
+npm run test:browser:firefox  # same suite in Firefox (needs Firefox install)
 ```
 
-Browser verification needs a downloaded browser and is kept separate:
+Playwright is a declared dev dependency; browser binaries are downloaded separately and kept out of the repository:
 
 ```bash
-npm install --no-save playwright@1.56.1
-npx playwright install chromium
+npm ci
+npx playwright install chromium firefox
 npm run build
 npm run test:browser
+npm run test:browser:firefox
 ```
 
-On a bare Debian container use `npx playwright install-deps chromium` first. If a browser cannot be installed, rely on `npm run verify` and report browser checks as unverified.
+On a bare Debian container run `npx playwright install-deps chromium firefox` first. The verifier writes Chromium evidence to `docs/release-evidence/browser-verification.json` and Firefox evidence to `docs/release-evidence/browser-verification-firefox.json`; it exits non-zero if the browser is missing or any check fails. `.github/workflows/verify.yml` runs the same Chromium and Firefox suites in CI. WebKit/Safari, real mobile devices, screen readers and native target-OS installer launches remain manual/owner checks and are not claimed as passed.
 
 Release archives are rebuilt with `npm run build && python3 scripts/make_release.py`. The standalone template is generated by the build and must never be edited by hand.
 
@@ -126,6 +131,8 @@ Release archives are rebuilt with `npm run build && python3 scripts/make_release
 - [Help and conventions](docs/HELP.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Release guide](docs/RELEASE.md)
+- [Release hardening and evidence](docs/RELEASE_HARDENING.md)
+- [B09 educator review pack](docs/B09-EDUCATOR-REVIEW-PACK.md)
 - [GitHub repository settings and description](docs/GITHUB-REPO-SETTINGS.md)
 - [Traceability](docs/TRACEABILITY.md)
 - [Changelog](CHANGELOG.md)

@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Build Meridian release archives and checksums using Python stdlib only.
-Usage: python3 scripts/make_release.py [--desktop]
+"""Build Meridian repository release archives and checksums (Python stdlib only).
+Usage: python3 scripts/make_release.py [--github-desktop]
 Creates release/meridian-<version>-static.zip, -standalone-sample.html,
--source.zip and (with --desktop or existing unpacked builds) per-target ZIPs,
-then writes SHA256SUMS.txt and RELEASE-MANIFEST.json. Finally it creates
-meridian-<version>-github-desktop.zip: one extract-and-publish folder for
-GitHub Desktop containing the repository files, .github workflows, docs,
+-source.zip and (when unpacked desktop builds already exist) per-target ZIPs,
+then writes SHA256SUMS.txt and RELEASE-MANIFEST.json.
+
+With --github-desktop it also creates the local owner-only upload bundle
+release/meridian-<version>-github-desktop.zip: one extract-and-publish folder
+for GitHub Desktop containing the repository files, .github workflows, docs,
 screenshots and the downloadable release artifacts (but not node_modules,
-dist or large desktop binaries).
+dist, release archives or large desktop binaries, and never itself). That
+bundle is not linked from the public README and is not a GitHub Release asset.
+
+The one-click desktop installers attached to a GitHub Release
+(Meridian-Windows-Setup.exe, Meridian-macOS.dmg, Meridian-Linux.AppImage and
+SHA256SUMS.txt) are built separately by .github/workflows/release.yml on
+native runners; this script does not create or verify them.
 """
 from __future__ import annotations
 import base64, hashlib, json, sys, zipfile
@@ -105,7 +113,7 @@ def main() -> int:
     (RELEASE / "SHA256SUMS.txt").write_text("".join(f"{item['sha256']}  {item['file']}\n" for item in built), encoding="utf-8")
     manifest = {
         "name": "Meridian", "version": VERSION, "technicalPreview": True,
-        "note": "Desktop packages are unsigned cross-builds and are not launched on target operating systems by this script.",
+        "note": "Repository artifacts built by scripts/make_release.py. The one-click desktop installers attached to a GitHub Release are built separately by .github/workflows/release.yml on native runners; they are unsigned (or ad-hoc signed) and are not launched on target operating systems by this script.",
         "desktopTargetsBuilt": desktop_built,
         "desktopTargetsMissing": [t for t in DESKTOP_TARGETS if t not in desktop_built],
         "artifacts": built,
@@ -113,10 +121,16 @@ def main() -> int:
     (RELEASE / "RELEASE-MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote SHA256SUMS.txt and RELEASE-MANIFEST.json ({len(built)} artifacts; desktop: {desktop_built or 'none'})")
 
+    if "--github-desktop" not in sys.argv:
+        print("skipped meridian-*-github-desktop.zip (owner-only local bundle; pass --github-desktop to build it)")
+        return 0
+
     # One folder to extract and publish from GitHub Desktop. It includes the
-    # repository itself plus release/ so the README's download links resolve
-    # as soon as the repository is published. It is not listed inside its own
-    # SHA256SUMS.txt (that would be recursive); a sibling .sha256 is written.
+    # repository itself plus release/ so the repository's download links
+    # resolve as soon as the folder is published. It is not listed inside its
+    # own SHA256SUMS.txt (that would be recursive); a sibling .sha256 is
+    # written. This bundle is not a GitHub Release asset and is not linked
+    # from the public README.
     github_zip = RELEASE / f"meridian-{VERSION}-github-desktop.zip"
     github_sha = RELEASE / f"{github_zip.name}.sha256"
     for stale in (github_zip, github_sha):
@@ -155,17 +169,18 @@ the large unsigned desktop binaries.
 3. Select the extracted meridian-{version} folder. If GitHub Desktop says it
    is not a Git repository yet, choose the option to create a repository here.
 4. Review the files in Changes, write a commit message such as
-   "Meridian 0.1.0 technical preview", and click Commit to main.
+   "Meridian {version} technical preview", and click Commit to main.
 5. Click Publish repository. Choose public visibility if you want the README
    links, screenshots and GitHub Pages workflow to be available to everyone.
 6. On GitHub, open Settings > Pages and set Source to GitHub Actions. The
    included pages.yml workflow then publishes the hosted app from main.
-7. Open the Actions tab and run "Build desktop installers" on main. It builds
-   Meridian-Windows-Setup.exe, Meridian-macOS.dmg and Meridian-Linux.AppImage
-   on native runners, then publishes the v{version} GitHub Release with those
-   assets and SHA256SUMS.txt. The README download buttons use
-   releases/latest/download and become live as soon as that Release exists.
-   Alternatively push a v{version} tag whose version matches package.json.
+7. For a first release, open the Actions tab and run "Build desktop installers"
+   on main. It builds Meridian-Windows-Setup.exe, Meridian-macOS.dmg and
+   Meridian-Linux.AppImage on native runners, then publishes the v{version}
+   GitHub Release with those assets and SHA256SUMS.txt. The README download
+   buttons use releases/latest/download and become live as soon as that Release
+   exists. If a Release for v{version} already exists, do not replace its
+   binaries: bump the version to a new patch release first, then tag it.
 
 The installers are unsigned or ad-hoc signed until certificates are configured.
 Run them on each target operating system and sign them before wider public

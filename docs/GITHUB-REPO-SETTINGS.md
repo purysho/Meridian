@@ -2,6 +2,13 @@
 
 Use these values in the repository’s **About** panel (gear icon beside About on the repository home page). The README cannot change the About description itself.
 
+## State checked 30 December 2026
+
+- Homepage is already set to <https://purysho.github.io/Meridian/>.
+- The About **description was still empty** (`description: null` from the GitHub API). Paste the text below.
+- `v0.1.0` Release is published with `Meridian-Windows-Setup.exe`, `Meridian-macOS.dmg`, `Meridian-Linux.AppImage` and `SHA256SUMS.txt`; installer run 52692741095 and Pages run 52692348889 both succeeded.
+- Whether the social preview has been uploaded cannot be checked through the API; upload it if the repository card is still the default.
+
 ## Description (paste into About)
 
 > Meridian is a free, offline-capable map skills practice app for classrooms. Build deterministic packs on fictional 6×6 local maps covering grid references, compass directions, bearings, scale and straight-line distance, with board mode, worksheets, answer keys and standalone HTML.
@@ -20,15 +27,17 @@ https://purysho.github.io/Meridian/
 
 Upload `docs/assets/social-preview.png` under **Settings → General → Social preview**. It is a 1280 × 640 PNG made for GitHub’s recommended social-card size. The same image sits near the top of `README.md`.
 
-## Release setup, in order
+## Release state and future versions
 
-1. Push `main` with GitHub Desktop. The **Deploy PWA to GitHub Pages** workflow publishes the hosted app.
-2. Open **Settings → Pages** and confirm **Source** is **GitHub Actions** if the live demo is not already responding.
-3. Open **Actions → Build desktop installers → Run workflow**, keeping the branch on `main`, and click **Run workflow**. On a manual run from `main`, the workflow publishes the `v<package.json version>` Release (`v0.1.0`) and attaches `Meridian-Windows-Setup.exe`, `Meridian-macOS.dmg`, `Meridian-Linux.AppImage` and `SHA256SUMS.txt`.
-4. Wait for all three installer jobs and the release job to finish. Check the **Releases** page and confirm all four assets are present.
-5. The README download buttons use `releases/latest/download/...` and become live at that point. Before a Release exists they return GitHub’s “Not Found” page.
+The release buttons in `README.md` use `releases/latest/download/<asset>`. The public `v0.1.0` Release exists, so those buttons are live. The public README no longer links `meridian-0.1.0-github-desktop.zip`; that owner-only bundle is generated locally with `python3 scripts/make_release.py --github-desktop` and is not committed here.
 
-A tag push such as `v0.1.0` also triggers the installer workflow; the tag must match `package.json`’s version or the workflow stops early.
+For a later release after an authorised content change:
+
+1. Bump the version consistently (`package.json`, `src/domain/version.ts` `APP_VERSION` and `CACHE_PREFIX`, archive names) to a new patch such as `0.1.1`. Do not replace `v0.1.0` binaries in place.
+2. Commit, push `main`, and confirm **Deploy PWA to GitHub Pages** and **Verify (tests and browsers)** pass.
+3. Push the matching tag `v0.1.1`, or run **Actions → Build desktop installers → Run workflow** on `main` once the version matches.
+4. Confirm all three installer jobs passed, the release job’s artifact gate ran, and the new Release lists `Meridian-Windows-Setup.exe`, `Meridian-macOS.dmg`, `Meridian-Linux.AppImage` and `SHA256SUMS.txt`.
+5. Download `SHA256SUMS.txt` from the Release and compare it with the assets you test. The README buttons follow `releases/latest`, so they switch to the new Release automatically.
 
 ## Asset names (must stay exact)
 
@@ -36,7 +45,7 @@ A tag push such as `v0.1.0` also triggers the installer workflow; the tag must m
 - `Meridian-macOS.dmg`
 - `Meridian-Linux.AppImage`
 
-The download buttons in `README.md` use these exact names. If you rename an installer in `electron-builder.yml`, update both the release workflow and README buttons in the same commit.
+The download buttons in `README.md`, `electron-builder.yml`, `.github/workflows/release.yml` and `scripts/verify-installer-artifacts.mjs` use these exact names. If you rename an installer, update all four in the same commit.
 
 ## Signing
 

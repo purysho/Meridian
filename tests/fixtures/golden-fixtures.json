@@ -1,0 +1,442 @@
+{
+  "note": "Recorded from the v0.1.0 engine baseline. Do not regenerate unless MR-GEN/MR-MARK/MR-CONTENT/MR-ACT versions change with owner review.",
+  "versions": {
+    "generator": "MR-GEN-1",
+    "marking": "MR-MARK-1",
+    "content": "MR-CONTENT-1",
+    "activity": "MR-ACT-1"
+  },
+  "cases": [
+    {
+      "id": "sample-mixed-20261230",
+      "description": "Sample mixed pack, 5 questions, seed 20261230 (matches docs/samples)",
+      "config": {
+        "generator": "MR-GEN-1",
+        "marking": "MR-MARK-1",
+        "content": "MR-CONTENT-1",
+        "seed": 20261230,
+        "level": 2,
+        "skills": [
+          "grid",
+          "compass",
+          "bearing",
+          "scale",
+          "distance"
+        ],
+        "count": 5
+      },
+      "digest": "b9bb69e3adff830cc49c09edf8733266ead1149d747f743ed73dc9bf86ff3761",
+      "envelopeSha256": "94cb343323d851db52d574483598aff249848a6aee0366bac93f0328421d3614",
+      "questionCount": 5,
+      "mapCount": 1,
+      "answers": [
+        {
+          "id": "Q01",
+          "kind": "read6",
+          "skill": "grid",
+          "answerLine": "756605",
+          "prompt": "What is the six-figure grid reference for Moss Garden (E)?"
+        },
+        {
+          "id": "Q02",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "N · North",
+          "prompt": "In which compass direction is Pine Hall (B) from Reed Library (C)?"
+        },
+        {
+          "id": "Q03",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "180° (within 2° accepted)",
+          "prompt": "Start at Lark Park (A). What is the three-figure grid bearing of Pine Hall (B) from Lark Park (A)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q04",
+          "kind": "ratio_ground",
+          "skill": "scale",
+          "answerLine": "0.50 km",
+          "prompt": "In a separate paper-map example at a scale of 1:25,000, a line measures 2 cm. What ground distance is this in kilometres? Give the answer to 2 decimal places."
+        },
+        {
+          "id": "Q05",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "1.0 km",
+          "prompt": "What is the straight-line ground distance from Reed Library (C) to Meadow Market (D)? Give the answer in kilometres to the nearest 0.1 km."
+        }
+      ]
+    },
+    {
+      "id": "grid-starter-20261230",
+      "description": "Grid starter preset, seed 20261230",
+      "config": {
+        "generator": "MR-GEN-1",
+        "marking": "MR-MARK-1",
+        "content": "MR-CONTENT-1",
+        "seed": 20261230,
+        "level": 1,
+        "skills": [
+          "grid",
+          "compass"
+        ],
+        "count": 5
+      },
+      "digest": "81a86d1163415eb3cae1c375b5a4c9845c7823db737105fcdaec6d8ab3a31dcb",
+      "envelopeSha256": "d934c5108fdc9ef9881531182e1978d48d25c6287ffc6e9a7b3728b6d3268d59",
+      "questionCount": 5,
+      "mapCount": 1,
+      "answers": [
+        {
+          "id": "Q01",
+          "kind": "locate4",
+          "skill": "grid",
+          "answerLine": "7560",
+          "prompt": "Select grid square 7560."
+        },
+        {
+          "id": "Q02",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "S · South",
+          "prompt": "In which compass direction is Meadow Market (D) from Reed Library (C)?"
+        },
+        {
+          "id": "Q03",
+          "kind": "read4",
+          "skill": "grid",
+          "answerLine": "7958",
+          "prompt": "What is the four-figure grid reference for Beacon Tower (F)?"
+        },
+        {
+          "id": "Q04",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "N · North",
+          "prompt": "In which compass direction is Lark Park (A) from Meadow Market (D)?"
+        },
+        {
+          "id": "Q05",
+          "kind": "read4",
+          "skill": "grid",
+          "answerLine": "7760",
+          "prompt": "What is the four-figure grid reference for Pine Hall (B)?"
+        }
+      ]
+    },
+    {
+      "id": "compass-bearings-42",
+      "description": "Compass & bearings preset, seed 42",
+      "config": {
+        "generator": "MR-GEN-1",
+        "marking": "MR-MARK-1",
+        "content": "MR-CONTENT-1",
+        "seed": 42,
+        "level": 2,
+        "skills": [
+          "compass",
+          "bearing"
+        ],
+        "count": 10
+      },
+      "digest": "c26759d0d8ef38140cee5818c338cf3c30677a68295bb2b8f448729220356ff0",
+      "envelopeSha256": "1586b22bb7a7962eac2e72f2bf288648f864d76286dda3f0d1aa5dbe945002be",
+      "questionCount": 10,
+      "mapCount": 2,
+      "answers": [
+        {
+          "id": "Q01",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "NE · North-east",
+          "prompt": "In which compass direction is Clover Garden (E) from Fern Park (B)?"
+        },
+        {
+          "id": "Q02",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "000° (within 2° accepted)",
+          "prompt": "Start at Birch Library (A). What is the three-figure grid bearing of Willow Hall (C) from Birch Library (A)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q03",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "NE · North-east",
+          "prompt": "In which compass direction is Clover Garden (E) from Birch Library (A)?"
+        },
+        {
+          "id": "Q04",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "000° (within 2° accepted)",
+          "prompt": "Start at Birch Library (A). What is the three-figure grid bearing of Oak School (D) from Birch Library (A)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q05",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "N · North",
+          "prompt": "In which compass direction is Fern Park (B) from Birch Library (A)?"
+        },
+        {
+          "id": "Q06",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "090° (within 2° accepted)",
+          "prompt": "Start at Birch Library (D). What is the three-figure grid bearing of Willow Hall (B) from Birch Library (D)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q07",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "SW · South-west",
+          "prompt": "In which compass direction is Fern Park (F) from Wind Tower (A)?"
+        },
+        {
+          "id": "Q08",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "090° (within 2° accepted)",
+          "prompt": "Start at Clover Garden (C). What is the three-figure grid bearing of Willow Hall (B) from Clover Garden (C)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q09",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "E · East",
+          "prompt": "In which compass direction is Wind Tower (A) from Willow Hall (B)?"
+        },
+        {
+          "id": "Q10",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "225° (within 2° accepted)",
+          "prompt": "Start at Willow Hall (B). What is the three-figure grid bearing of Fern Park (F) from Willow Hall (B)? Give the answer to the nearest degree (within 2° is accepted)."
+        }
+      ]
+    },
+    {
+      "id": "scale-distance-1",
+      "description": "Scale & distance preset, seed 1",
+      "config": {
+        "generator": "MR-GEN-1",
+        "marking": "MR-MARK-1",
+        "content": "MR-CONTENT-1",
+        "seed": 1,
+        "level": 2,
+        "skills": [
+          "scale",
+          "distance"
+        ],
+        "count": 10
+      },
+      "digest": "312adf3d8818b8460b26cf76f15226efbc6363ab66f467d9f13f168647589d25",
+      "envelopeSha256": "5dd40379004c7fed20fd1b556184d64d0b8df9ee7939ce2caa197789ec0ba2b0",
+      "questionCount": 10,
+      "mapCount": 2,
+      "answers": [
+        {
+          "id": "Q01",
+          "kind": "ratio_ground",
+          "skill": "scale",
+          "answerLine": "750 m",
+          "prompt": "In a separate paper-map example at a scale of 1:25,000, a line measures 3 cm. What ground distance is this in metres? Give the answer as a whole number."
+        },
+        {
+          "id": "Q02",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "0.6 km",
+          "prompt": "What is the straight-line ground distance from Wind Tower (D) to Birch Library (E)? Give the answer in kilometres to the nearest 0.1 km."
+        },
+        {
+          "id": "Q03",
+          "kind": "scale_bar",
+          "skill": "scale",
+          "answerLine": "600 m",
+          "prompt": "One grid square represents 200 m. What ground distance do 3 grid squares represent? Give the answer in metres as a whole number."
+        },
+        {
+          "id": "Q04",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "600 m",
+          "prompt": "What is the straight-line ground distance from Wind Tower (D) to Clover Garden (F)? Give the answer in metres to the nearest metre."
+        },
+        {
+          "id": "Q05",
+          "kind": "ratio_ground",
+          "skill": "scale",
+          "answerLine": "1000 m",
+          "prompt": "In a separate paper-map example at a scale of 1:50,000, a line measures 2 cm. What ground distance is this in metres? Give the answer as a whole number."
+        },
+        {
+          "id": "Q06",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "400 m",
+          "prompt": "What is the straight-line ground distance from Pine Hall (B) to Beacon Tower (C)? Give the answer in metres to the nearest metre."
+        },
+        {
+          "id": "Q07",
+          "kind": "ratio_ground",
+          "skill": "scale",
+          "answerLine": "0.30 km",
+          "prompt": "In a separate paper-map example at a scale of 1:10,000, a line measures 3 cm. What ground distance is this in kilometres? Give the answer to 2 decimal places."
+        },
+        {
+          "id": "Q08",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "0.8 km",
+          "prompt": "What is the straight-line ground distance from Pine Hall (B) to Moss Garden (F)? Give the answer in kilometres to the nearest 0.1 km."
+        },
+        {
+          "id": "Q09",
+          "kind": "scale_bar",
+          "skill": "scale",
+          "answerLine": "0.40 km",
+          "prompt": "One grid square represents 200 m. What ground distance do 2 grid squares represent? Give the answer in kilometres to 2 decimal places."
+        },
+        {
+          "id": "Q10",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "0.2 km",
+          "prompt": "What is the straight-line ground distance from Beacon Tower (C) to Lark Park (D)? Give the answer in kilometres to the nearest 0.1 km."
+        }
+      ]
+    },
+    {
+      "id": "level3-all-skills-4294967295",
+      "description": "Level 3, all five skills, 15 questions, maximum seed",
+      "config": {
+        "generator": "MR-GEN-1",
+        "marking": "MR-MARK-1",
+        "content": "MR-CONTENT-1",
+        "seed": 4294967295,
+        "level": 3,
+        "skills": [
+          "grid",
+          "compass",
+          "bearing",
+          "scale",
+          "distance"
+        ],
+        "count": 15
+      },
+      "digest": "5724948991a6321c680106e7a1d2aa4416d0f6c35fb972840bbdfda8a65b025f",
+      "envelopeSha256": "86a7be6bd941087184893c521b05ef37be233650d4ccdb233c8429e2e8fead77",
+      "questionCount": 15,
+      "mapCount": 3,
+      "answers": [
+        {
+          "id": "Q01",
+          "kind": "read6",
+          "skill": "grid",
+          "answerLine": "332817",
+          "prompt": "What is the six-figure grid reference for Maple Park (B)?"
+        },
+        {
+          "id": "Q02",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "NE · North-east",
+          "prompt": "In which compass direction is Brook Garden (F) from Maple Park (B)?"
+        },
+        {
+          "id": "Q03",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "207° (within 2° accepted)",
+          "prompt": "Start at Brook Garden (F). What is the three-figure grid bearing of Cedar School (E) from Brook Garden (F)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q04",
+          "kind": "ratio_map",
+          "skill": "scale",
+          "answerLine": "0.5 cm",
+          "prompt": "On a separate paper map at a scale of 1:50,000, the ground distance is 250 m. How many centimetres long is the line on that paper map? Give the answer to 1 decimal place."
+        },
+        {
+          "id": "Q05",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "0.7 km",
+          "prompt": "What is the straight-line ground distance from Hill Library (D) to Cedar School (E)? Give the answer in kilometres to the nearest 0.1 km."
+        },
+        {
+          "id": "Q06",
+          "kind": "locate6",
+          "skill": "grid",
+          "answerLine": "055544",
+          "prompt": "Select the small square identified by 055544."
+        },
+        {
+          "id": "Q07",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "N · North",
+          "prompt": "In which compass direction is Hazel Market (B) from Hill Library (D)?"
+        },
+        {
+          "id": "Q08",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "333° (within 2° accepted)",
+          "prompt": "Start at Maple Park (F). What is the three-figure grid bearing of Brook Garden (A) from Maple Park (F)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q09",
+          "kind": "ratio_map",
+          "skill": "scale",
+          "answerLine": "8.0 cm",
+          "prompt": "On a separate paper map at a scale of 1:25,000, the ground distance is 2,000 m. How many centimetres long is the line on that paper map? Give the answer to 1 decimal place."
+        },
+        {
+          "id": "Q10",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "4.5 km",
+          "prompt": "What is the straight-line ground distance from Stone Hall (E) to Maple Park (F)? Give the answer in kilometres to the nearest 0.1 km."
+        },
+        {
+          "id": "Q11",
+          "kind": "read6",
+          "skill": "grid",
+          "answerLine": "937946",
+          "prompt": "What is the six-figure grid reference for Beacon Tower (A)?"
+        },
+        {
+          "id": "Q12",
+          "kind": "compass",
+          "skill": "compass",
+          "answerLine": "SE · South-east",
+          "prompt": "In which compass direction is Meadow Market (F) from Beacon Tower (A)?"
+        },
+        {
+          "id": "Q13",
+          "kind": "bearing",
+          "skill": "bearing",
+          "answerLine": "018° (within 2° accepted)",
+          "prompt": "Start at Meadow Market (F). What is the three-figure grid bearing of Moss Garden (D) from Meadow Market (F)? Give the answer to the nearest degree (within 2° is accepted)."
+        },
+        {
+          "id": "Q14",
+          "kind": "ratio_map",
+          "skill": "scale",
+          "answerLine": "8.0 cm",
+          "prompt": "On a separate paper map at a scale of 1:25,000, the ground distance is 2,000 m. How many centimetres long is the line on that paper map? Give the answer to 1 decimal place."
+        },
+        {
+          "id": "Q15",
+          "kind": "distance",
+          "skill": "distance",
+          "answerLine": "1.1 km",
+          "prompt": "What is the straight-line ground distance from Reed Library (B) to Pine Hall (E)? Give the answer in kilometres to the nearest 0.1 km."
+        }
+      ]
+    }
+  ]
+}

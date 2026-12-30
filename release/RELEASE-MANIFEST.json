@@ -2,7 +2,7 @@
   "name": "Meridian",
   "version": "0.1.0",
   "technicalPreview": true,
-  "note": "Desktop packages are unsigned cross-builds and are not launched on target operating systems by this script.",
+  "note": "Repository artifacts built by scripts/make_release.py. The one-click desktop installers attached to a GitHub Release are built separately by .github/workflows/release.yml on native runners; they are unsigned (or ad-hoc signed) and are not launched on target operating systems by this script.",
   "desktopTargetsBuilt": [],
   "desktopTargetsMissing": [
     "win32-x64",
@@ -27,8 +27,8 @@
     {
       "file": "meridian-0.1.0-source.zip",
       "kind": "source",
-      "bytes": 2905647,
-      "sha256": "2646a5fd73c2b563c32f3b24ef776c3577612a5990953e7562825db2272e0a67"
+      "bytes": 3366528,
+      "sha256": "265e716e1c99839a08f1d36062794014557ce1ad107e14d2eff5c617b0886a6b"
     }
   ]
 }

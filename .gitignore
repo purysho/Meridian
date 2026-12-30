@@ -8,5 +8,7 @@ coverage/
 release/tmp/
 release/installers/
 release/desktop-unpacked/
+release/meridian-*-github-desktop.zip
+release/meridian-*-github-desktop.zip.sha256
 desktop/stage/
 *.blockmap
