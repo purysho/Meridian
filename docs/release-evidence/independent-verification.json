@@ -1,0 +1,110 @@
+{
+  "script": "scripts/independent_verify.py",
+  "note": "Stdlib-only Python cross-check with no shared engine code. Recomputes canonical JSON, SHA-256, the MR1 recipe and every sample answer.",
+  "sample": "docs/samples/sample-activity.json",
+  "activityDigest": "b9bb69e3adff830cc49c09edf8733266ead1149d747f743ed73dc9bf86ff3761",
+  "passed": 23,
+  "total": 23,
+  "ok": true,
+  "checks": [
+    {
+      "name": "activity file ends with one newline and has no BOM",
+      "ok": true
+    },
+    {
+      "name": "activity JSON is a single line",
+      "ok": true
+    },
+    {
+      "name": "envelope has exactly core and digest",
+      "ok": true
+    },
+    {
+      "name": "activity bytes equal Python canonical JSON",
+      "ok": true
+    },
+    {
+      "name": "SHA-256 of canonical core matches recorded digest",
+      "ok": true,
+      "detail": "b9bb69e3adff830cc49c09edf8733266ead1149d747f743ed73dc9bf86ff3761"
+    },
+    {
+      "name": "digest is 64 lowercase hex characters",
+      "ok": true
+    },
+    {
+      "name": "recipe starts with MR1.",
+      "ok": true
+    },
+    {
+      "name": "recipe payload is canonical JSON",
+      "ok": true
+    },
+    {
+      "name": "recipe payload has exactly config and digest",
+      "ok": true
+    },
+    {
+      "name": "recipe config equals activity config",
+      "ok": true
+    },
+    {
+      "name": "recipe digest equals activity digest",
+      "ok": true
+    },
+    {
+      "name": "share link carries the same recipe fragment",
+      "ok": true,
+      "detail": "https://example.org/meridian/#activity=MR1.eyJjb25maWciOnsiY29udGVudCI6Ik1SLUNPTlRFTlQtMSIsImNvdW50Ijo1LCJnZW5lcmF0b3IiOiJNUi1HRU4tMSIsImxldmVsIjoyLCJtYXJraW5nIjoiTVItTUFSSy0xIiwic2VlZCI6MjAyNjEyMzAsInNraWxscyI6WyJncmlkIiwiY29tcGFzcyIsImJlYXJpbmciLCJzY2FsZSIsImRpc3RhbmNlIl19LCJkaWdlc3QiOiJiOWJiNjllM2FkZmY4MzBjYzQ5YzA5ZWRmODczMzI2NmVhZDExNDlkNzQ3Zjc0M2VkNzNkYzliZjg2ZmYzNzYxIn0"
+    },
+    {
+      "name": "question count matches sample answers",
+      "ok": true
+    },
+    {
+      "name": "Q01: kind matches (read6)",
+      "ok": true
+    },
+    {
+      "name": "Q01: expected answer matches (756605)",
+      "ok": true,
+      "detail": "computed {\"format\":6,\"kind\":\"grid\",\"value\":\"756605\"}"
+    },
+    {
+      "name": "Q02: kind matches (compass)",
+      "ok": true
+    },
+    {
+      "name": "Q02: expected answer matches (N)",
+      "ok": true,
+      "detail": "computed {\"kind\":\"compass\",\"value\":\"N\"}"
+    },
+    {
+      "name": "Q03: kind matches (bearing)",
+      "ok": true
+    },
+    {
+      "name": "Q03: expected answer matches (180 deg)",
+      "ok": true,
+      "detail": "computed {\"degrees\":180,\"kind\":\"bearing\",\"tolerance\":2}"
+    },
+    {
+      "name": "Q04: kind matches (ratio_ground)",
+      "ok": true
+    },
+    {
+      "name": "Q04: expected answer matches (0.50 km)",
+      "ok": true,
+      "detail": "computed {\"display\":\"0.50 km\",\"kind\":\"quantity\",\"places\":2,\"scaled\":50,\"unit\":\"km\"}"
+    },
+    {
+      "name": "Q05: kind matches (distance)",
+      "ok": true
+    },
+    {
+      "name": "Q05: expected answer matches (1.0 km)",
+      "ok": true,
+      "detail": "computed {\"display\":\"1.0 km\",\"kind\":\"quantity\",\"places\":1,\"scaled\":10,\"unit\":\"km\"}"
+    }
+  ]
+}

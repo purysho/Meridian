@@ -1,0 +1,34 @@
+{
+  "name": "Meridian",
+  "version": "0.1.0",
+  "technicalPreview": true,
+  "note": "Desktop packages are unsigned cross-builds and are not launched on target operating systems by this script.",
+  "desktopTargetsBuilt": [],
+  "desktopTargetsMissing": [
+    "win32-x64",
+    "darwin-arm64",
+    "darwin-x64",
+    "linux-x64"
+  ],
+  "artifacts": [
+    {
+      "file": "meridian-0.1.0-static.zip",
+      "kind": "static-pwa",
+      "bytes": 134309,
+      "sha256": "24e3cdc5f7e5fc91cb2bc62f7f508a61a5554219ff9e685dd150cb10e977b807"
+    },
+    {
+      "file": "meridian-0.1.0-standalone-sample.html",
+      "kind": "standalone-sample",
+      "bytes": 141281,
+      "sha256": "4e4d0d9ec47750b93d5584c4f60890e299ac8073a73c6ff443c07d4895ce3983",
+      "activityDigest": "b9bb69e3adff830cc49c09edf8733266ead1149d747f743ed73dc9bf86ff3761"
+    },
+    {
+      "file": "meridian-0.1.0-source.zip",
+      "kind": "source",
+      "bytes": 2751383,
+      "sha256": "aacfaee4e10bf8d4620c309589a31739f1f9c830a4985a235558695676d45edf"
+    }
+  ]
+}

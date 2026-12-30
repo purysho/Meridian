@@ -1,0 +1,27 @@
+Meridian 0.1.0 — publish with GitHub Desktop
+====================================================
+
+This archive is a complete repository folder. It contains the source, tests,
+GitHub workflows, docs, screenshots, sample files and the release/ downloads
+linked from README.md. It deliberately does not contain node_modules, dist or
+the large unsigned desktop binaries.
+
+1. Extract this archive somewhere permanent (for example Documents/GitHub).
+   You should have one folder named meridian-0.1.0 containing README.md.
+2. Open GitHub Desktop and choose File > Add Local Repository.
+3. Select the extracted meridian-0.1.0 folder. If GitHub Desktop says it
+   is not a Git repository yet, choose the option to create a repository here.
+4. Review the files in Changes, write a commit message such as
+   "Meridian 0.1.0 technical preview", and click Commit to main.
+5. Click Publish repository. Choose public visibility if you want the README
+   links, screenshots and GitHub Pages workflow to be available to everyone.
+6. On GitHub, open Settings > Pages and set Source to GitHub Actions. The
+   included pages.yml workflow then publishes the hosted app from main.
+7. To build desktop downloads, open the Actions tab, run "Build release assets",
+   or publish a v0.1.0 tag/release. Download the resulting release assets,
+   verify SHA256SUMS.txt, and only then add desktop download buttons to README.
+
+The desktop builds produced by that workflow are unsigned cross-builds. Test
+them on each target operating system and sign them before public distribution.
+Nothing is pushed or published until you click Publish repository in GitHub
+Desktop.

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-standalone/
+.vite/
+coverage/
+*.log
+.DS_Store
+release/tmp/

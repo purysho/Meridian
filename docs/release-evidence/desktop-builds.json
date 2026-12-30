@@ -1,0 +1,16 @@
+{
+  "note": "Produced on Linux with @electron/packager. Unsigned cross-builds; target-OS launch was not verified unless a separate smoke-test record exists.",
+  "electronVersion": "45.8.3",
+  "builds": [
+    {
+      "target": "win32-x64",
+      "platform": "win32",
+      "arch": "x64",
+      "path": "release/desktop-unpacked/Meridian-win32-x64",
+      "bytes": 375470449,
+      "signed": false,
+      "verifiedOnTarget": false,
+      "packagedAt": "2026-12-30T05:35:01.083Z"
+    }
+  ]
+}

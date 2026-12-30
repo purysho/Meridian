@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Meridian — offline map skills practice">
+  <rect width="1200" height="300" rx="18" fill="#14302e"/>
+  <g opacity=".16" stroke="#f3f5ef" stroke-width="1">
+    <path d="M720 0v300M780 0v300M840 0v300M900 0v300M960 0v300M1020 0v300M1080 0v300M1140 0v300M660 60h540M660 120h540M660 180h540M660 240h540"/>
+  </g>
+  <g transform="translate(92 92)">
+    <rect x="-34" y="-34" width="68" height="68" rx="16" fill="#c72c63"/>
+    <path d="M0-44L18-8 0-17-18-8Z" fill="#f2b544"/><text x="0" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#fff">M</text>
+  </g>
+  <text x="166" y="148" font-family="Georgia,serif" font-size="68" font-weight="700" fill="#f3f5ef">Meridian</text>
+  <text x="168" y="196" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#f2b544">Map skills practice that works offline.</text>
+  <text x="168" y="232" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#a9bfb6">Grid references · Compass · Bearings · Scale · Distance</text>
+  <g transform="translate(910 150) rotate(-5)">
+    <rect x="-120" y="-86" width="240" height="172" rx="6" fill="#f3f5ef"/>
+    <g stroke="#14302e" stroke-width="2" opacity=".55"><path d="M-90-50h180M-90 0h180M-90 50h180M-60-70v140M-20-70v140M20-70v140M60-70v140"/></g>
+    <circle cx="-40" cy="-25" r="9" fill="#c72c63"/><circle cx="58" cy="30" r="9" fill="#c72c63"/><circle cx="10" cy="-58" r="9" fill="#f2b544"/>
+    <text x="0" y="76" text-anchor="middle" font-family="monospace" font-size="13" fill="#14302e">fictional 6 × 6 local map</text>
+  </g>
+</svg>

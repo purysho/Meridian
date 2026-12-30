@@ -1,0 +1,55 @@
+[
+  {
+    "id": "Q01",
+    "kind": "read6",
+    "expected": {
+      "kind": "grid",
+      "format": 6,
+      "value": "756605"
+    },
+    "answerLine": "756605"
+  },
+  {
+    "id": "Q02",
+    "kind": "compass",
+    "expected": {
+      "kind": "compass",
+      "value": "N"
+    },
+    "answerLine": "N · North"
+  },
+  {
+    "id": "Q03",
+    "kind": "bearing",
+    "expected": {
+      "kind": "bearing",
+      "degrees": 180,
+      "tolerance": 2
+    },
+    "answerLine": "180° (within 2° accepted)"
+  },
+  {
+    "id": "Q04",
+    "kind": "ratio_ground",
+    "expected": {
+      "kind": "quantity",
+      "scaled": 50,
+      "places": 2,
+      "unit": "km",
+      "display": "0.50 km"
+    },
+    "answerLine": "0.50 km"
+  },
+  {
+    "id": "Q05",
+    "kind": "distance",
+    "expected": {
+      "kind": "quantity",
+      "scaled": 10,
+      "places": 1,
+      "unit": "km",
+      "display": "1.0 km"
+    },
+    "answerLine": "1.0 km"
+  }
+]

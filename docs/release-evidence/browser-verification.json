@@ -1,0 +1,186 @@
+{
+  "script": "scripts/browser-verify.mjs",
+  "browser": "Playwright Chromium (headless)",
+  "baseUrl": "local static server for dist/ on 127.0.0.1",
+  "note": "Fresh production build. Includes real service-worker install, offline reload, file:// standalone run, downloads and print-media checks.",
+  "passed": 35,
+  "total": 35,
+  "ok": true,
+  "checks": [
+    {
+      "name": "home h1 renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hosted page has exactly one CSP meta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no inline style attributes in hosted DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no remote requests during hosted load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "service worker is active and controlling",
+      "ok": true,
+      "detail": "activated"
+    },
+    {
+      "name": "offline-ready pill is shown",
+      "ok": true,
+      "detail": "Offline ready"
+    },
+    {
+      "name": "cache name is versioned and content-hashed",
+      "ok": true,
+      "detail": "meridian-v0.1.0-0bd38ede229f"
+    },
+    {
+      "name": "cache precaches index, script, stylesheet and standalone template",
+      "ok": true,
+      "detail": "10 entries"
+    },
+    {
+      "name": "no CSP violations during load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home reloads with the network offline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "help route opens offline (navigation fallback)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sample preview shows five questions and digest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview exposes teacher actions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "board reveals the certified answer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "practice starts at question 1 of 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong grid reference gets targeted feedback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "correct grid reference is accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "attempt summary opens after five questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "summary counts exactly one independent correct answer",
+      "ok": true,
+      "detail": "Grid references + Compass directions + Bearings + Scale + Distance · Level 2 Level 2 · Developing · 5 questions · seed "
+    },
+    {
+      "name": "worksheet route uses print body class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worksheet omits the answer key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "print toolbar is hidden in print media",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "answer key route contains the certified answer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worksheet and key URLs are distinct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "activity JSON download has the expected filename and digest",
+      "ok": true,
+      "detail": "meridian-grid-references-compass-directions-bearings-scal-20261230-b9bb69e3.json"
+    },
+    {
+      "name": "standalone HTML download is self-contained with one payload",
+      "ok": true,
+      "detail": "meridian-practice-grid-references-compass-directions-bearings-scal-20261230.html"
+    },
+    {
+      "name": "standalone file opens from file:// as a practice copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone has no teacher controls or answer key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone shows the memory-only notice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone marks a correct answer without storage or network",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standalone makes no network requests and logs no errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home has no horizontal overflow at 390 px",
+      "ok": true,
+      "detail": "{\"scroll\":390,\"inner\":390}"
+    },
+    {
+      "name": "hosted flow produced no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hosted flow produced no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hosted flow made no external HTTP requests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

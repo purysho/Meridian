@@ -1,0 +1,38 @@
+name: Build release assets
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm run verify
+      - run: npm run desktop:package all
+      - run: python3 scripts/make_release.py --desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meridian-${{ github.ref_name }}-release-assets
+          path: |
+            release/*.zip
+            release/*.html
+            release/SHA256SUMS.txt
+            release/RELEASE-MANIFEST.json
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/*.zip
+            release/*.html
+            release/SHA256SUMS.txt
+            release/RELEASE-MANIFEST.json
