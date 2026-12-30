@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Meridian — map skills practice that works offline. Free, offline geography practice on fictional 6 by 6 local maps.">
+  <defs>
+    <clipPath id="card"><rect x="-190" y="-190" width="380" height="380" rx="14"/></clipPath>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#f3f5ef" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#14302e"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <circle cx="1130" cy="70" r="260" fill="#1d4541" opacity=".55"/>
+  <circle cx="70" cy="620" r="210" fill="#c72c63" opacity=".12"/>
+
+  <!-- Brand -->
+  <g transform="translate(104 100)">
+    <rect x="-34" y="-34" width="68" height="68" rx="16" fill="#c72c63"/>
+    <path d="M0-42L17-8 0-17-17-8Z" fill="#f2b544"/>
+    <text x="0" y="32" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#fff">M</text>
+  </g>
+  <text x="162" y="114" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#f3f5ef">Meridian</text>
+  <text x="164" y="140" font-family="'Courier New', monospace" font-size="13" letter-spacing="2.5" fill="#a9bfb6">MAP SKILLS WORKSHOP · TECHNICAL PREVIEW 0.1.0</text>
+
+  <!-- Headline -->
+  <text x="68" y="252" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="700" fill="#f3f5ef">Map skills practice</text>
+  <text x="68" y="334" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="700" fill="#f3f5ef">that works <tspan fill="#f2b544">offline.</tspan></text>
+  <rect x="72" y="370" width="112" height="7" rx="3.5" fill="#c72c63"/>
+  <text x="72" y="424" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#dbe6df">Grid references · Compass directions · Bearings</text>
+  <text x="72" y="460" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#dbe6df">Scale · Straight-line distance</text>
+  <text x="72" y="536" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#a9bfb6">Free and open source · Fictional 6 × 6 local maps · No accounts or telemetry</text>
+  <g transform="translate(72 572)">
+    <rect x="0" y="0" width="218" height="34" rx="17" fill="#f2b544"/>
+    <text x="109" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#14302e">Browser · Desktop · Offline</text>
+    <rect x="232" y="0" width="152" height="34" rx="17" fill="none" stroke="#a9bfb6" stroke-width="1.5"/>
+    <text x="308" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#dbe6df">One-file practice copy</text>
+  </g>
+
+  <!-- Fictional map card -->
+  <g transform="translate(938 300) rotate(-5)">
+    <rect x="-194" y="-186" width="388" height="392" rx="16" fill="#071817" opacity=".35" transform="translate(10 16)"/>
+    <g clip-path="url(#card)">
+      <rect x="-190" y="-190" width="380" height="380" rx="14" fill="#f3f5ef"/>
+      <rect x="-154" y="-154" width="300" height="300" fill="#e6ecd9" stroke="#14302e" stroke-width="3"/>
+      <g stroke="#14302e" stroke-opacity=".42" stroke-width="1.5">
+        <path d="M-104-154V146M-54-154V146M-4-154V146M46-154V146M96-154V146"/>
+        <path d="M-154-104H146M-154-54H146M-154-4H146M-154 46H146M-154 96H146"/>
+      </g>
+      <path d="M-154-154L146 146" stroke="#f3f5ef" stroke-opacity=".45" stroke-width="16"/>
+      <path d="M-154 46C-70 20-40-40 20-72S96-112 146-102" fill="none" stroke="#6f9a86" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+      <circle cx="-104" cy="96" r="15" fill="#f2b544" stroke="#14302e" stroke-width="3"/>
+      <circle cx="-54" cy="46" r="13" fill="#c72c63" stroke="#14302e" stroke-width="3"/>
+      <circle cx="46" cy="-54" r="14" fill="#c72c63" stroke="#14302e" stroke-width="3"/>
+      <circle cx="96" cy="96" r="15" fill="#f2b544" stroke="#14302e" stroke-width="3"/>
+      <circle cx="96" cy="-4" r="13" fill="#f2b544" stroke="#14302e" stroke-width="3"/>
+      <circle cx="-104" cy="-104" r="13" fill="#c72c63" stroke="#14302e" stroke-width="3"/>
+      <text x="-154" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">57</text>
+      <text x="-104" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">58</text>
+      <text x="-54" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">59</text>
+      <text x="-4" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">60</text>
+      <text x="46" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">61</text>
+      <text x="96" y="171" font-family="'Courier New', monospace" font-size="14" fill="#14302e">62</text>
+      <text x="-174" y="-100" font-family="'Courier New', monospace" font-size="14" fill="#14302e">A</text>
+      <text x="-174" y="-50" font-family="'Courier New', monospace" font-size="14" fill="#14302e">B</text>
+      <text x="-174" y="0" font-family="'Courier New', monospace" font-size="14" fill="#14302e">C</text>
+      <text x="-174" y="50" font-family="'Courier New', monospace" font-size="14" fill="#14302e">D</text>
+      <text x="-174" y="100" font-family="'Courier New', monospace" font-size="14" fill="#14302e">E</text>
+      <text x="-174" y="150" font-family="'Courier New', monospace" font-size="14" fill="#14302e">F</text>
+      <g transform="translate(118 -112)">
+        <path d="M0-28L9 7 0 0-9 7Z" fill="#14302e"/>
+        <text x="0" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#14302e">N</text>
+      </g>
+    </g>
+    <rect x="-102" y="-204" width="204" height="30" rx="5" fill="#c72c63"/>
+    <text x="0" y="-184" text-anchor="middle" font-family="'Courier New', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#fff">FICTIONAL PRACTICE MAP</text>
+    <text x="0" y="224" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#a9bfb6">1 grid square = 500 m · north is up</text>
+  </g>
+</svg>

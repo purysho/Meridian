@@ -6,3 +6,7 @@ coverage/
 *.log
 .DS_Store
 release/tmp/
+release/installers/
+release/desktop-unpacked/
+desktop/stage/
+*.blockmap

@@ -16,7 +16,12 @@ const path = require("node:path");
 const SCHEME = "meridian";
 const HOST = "app";
 const START_URL = `${SCHEME}://${HOST}/index.html`;
-const APP_DIR = path.join(__dirname, "app");
+// @electron/packager staging keeps the site in ./app; electron-builder puts
+// desktop/main.cjs beside dist/ inside app.asar. Support both layouts.
+const STAGED_APP_DIR = path.join(__dirname, "app");
+const APP_DIR = fs.existsSync(path.join(STAGED_APP_DIR, "index.html"))
+  ? STAGED_APP_DIR
+  : path.join(__dirname, "..", "dist");
 const SMOKE = process.argv.includes("--smoke-test");
 
 const MIME = {

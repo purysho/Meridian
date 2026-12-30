@@ -1,0 +1,47 @@
+appId: com.purysho.meridian
+productName: Meridian
+copyright: Copyright © 2026 Oliver Mclennan (Purysho)
+directories:
+  output: release/installers
+  buildResources: build
+files:
+  - desktop/main.cjs
+  - dist/**/*
+  - "!dist/sw.js"
+  - "!dist/release-info.json"
+  - package.json
+asar: true
+electronLanguages:
+  - en-GB
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: public/icons/icon-512.png
+  artifactName: Meridian-Windows-Setup.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Meridian
+  uninstallDisplayName: Meridian
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+  icon: public/icons/icon-512.png
+  category: public.app-category.education
+  artifactName: Meridian-macOS.${ext}
+dmg:
+  title: Meridian
+  artifactName: Meridian-macOS.${ext}
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  icon: public/icons/icon-512.png
+  category: Education
+  synopsis: Offline map skills practice on fictional local maps
+  description: Free, offline-capable geography practice for grid references, compass directions, bearings, scale and straight-line distance.
+  artifactName: Meridian-Linux.${ext}

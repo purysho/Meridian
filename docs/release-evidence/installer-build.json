@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-30",
+  "platform": "linux-x64",
+  "command": "npx electron-builder --linux AppImage --publish never",
+  "electronBuilder": "26.18.0",
+  "status": "built",
+  "signed": false,
+  "launchedOnTarget": false,
+  "output": {
+    "file": "Meridian-Linux.AppImage",
+    "bytes": 123378177,
+    "sha256": "1d25ba6affad30b426bf45de21a146e13e13ba8d61cf5d9fa4ea25f71da2883a"
+  }
+}

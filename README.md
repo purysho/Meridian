@@ -1,28 +1,27 @@
-![Meridian — map skills practice that works offline](docs/assets/meridian-hero.svg)
-
 # Meridian
 
-**Free, offline-capable geography practice on fictional 6 × 6 local maps.** Meridian builds deterministic packs for grid references, compass directions, three-figure bearings, scale and straight-line distance. No accounts, pupil logins, telemetry, remote assets or paid APIs.
+**Map skills practice that works offline.**  
+A free, local-first geography practice studio by [Oliver Mclennan / Purysho](https://github.com/purysho).
 
-> **Status: v0.1.0 technical preview.** This is not a v1.0 release, has not been through a classroom pilot or teacher review, and the desktop builds are unsigned cross-builds.
+### ▶ [Open Meridian — live demo](https://purysho.github.io/Meridian/)
 
-## Try it now
+## Download
 
-[**Open the hosted app**](https://read-meridian-master-technical-beacon.freecode.build/) · [**Download the static site ZIP**](release/meridian-0.1.0-static.zip) · [**Download the standalone sample lesson**](release/meridian-0.1.0-standalone-sample.html) · [**Download the source ZIP**](release/meridian-0.1.0-source.zip) · [**Checksums**](release/SHA256SUMS.txt)
+[![Download for Windows x64](https://img.shields.io/badge/Download-Windows%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Meridian/releases/latest/download/Meridian-Windows-Setup.exe)
+[![Download for macOS universal](https://img.shields.io/badge/Download-macOS%20Universal-333333?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Meridian/releases/latest/download/Meridian-macOS.dmg)
+[![Download for Linux AppImage](https://img.shields.io/badge/Download-Linux%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Meridian/releases/latest/download/Meridian-Linux.AppImage)
 
-- **Hosted PWA:** install it from a Chromium or Firefox address bar, or add it to the home screen. After the first load the service worker precaches the whole app and it reloads with the network off.
-- **Static ZIP:** upload the extracted `dist/` folder to any HTTPS static host. It has no server-side requirements.
-- **Standalone HTML:** one self-contained file that opens by double-click from a USB stick or shared drive. It runs the pure map engine in memory, exposes no teacher controls or answer key, and clears progress on reload.
-- **Source ZIP:** the complete project except `node_modules`, `dist` and generated release archives.
-- **GitHub Desktop upload ZIP:** [meridian-0.1.0-github-desktop.zip](release/meridian-0.1.0-github-desktop.zip) extracts to one repository folder containing the source, workflows, docs, screenshots and the downloads above. Add that folder as a local repository in GitHub Desktop, commit, and publish. The `START-HERE-GITHUB-DESKTOP.txt` file inside has the exact steps.
+The Windows installer is one-click: it installs for the current user and creates Desktop and Start menu shortcuts. macOS and Linux builds are not code-signed yet, so the first launch shows a warning — see [Desktop installers](#desktop-installers-windows-macos-linux). Every version will be on the [Releases page](https://github.com/purysho/Meridian/releases).
 
-### Desktop apps
+> **Release status:** the three buttons above point at the `v0.1.0` GitHub Release built by the included installer workflow. If no Release has been published yet they lead to GitHub’s “Not Found” page. Run **Actions → Build desktop installers → Run workflow** on `main` (or push a `v0.1.0` tag) to create the Release and make the buttons live. Until then, the [live demo](https://purysho.github.io/Meridian/) and the [browser/standalone downloads](#other-downloads) work immediately.
 
-The Electron shell wraps the same offline app and adds a native window, menus and **File → Print** (`Ctrl+P` / `Cmd+P`). It uses a private `meridian://app/` scheme, sandboxed renderer, no Node integration, refused popups/external navigation, and no network port.
+Meridian builds short, self-marking geography practice from fictional six-by-six local maps. Teachers choose a preset or set skills, level, question count and seed; Meridian generates reproducible maps and questions for grid references, compass directions, three-figure bearings, scale and straight-line distance. It runs entirely on the device: no account, no cloud database, no telemetry and no remote runtime assets.
 
-Desktop builds are **not committed to this repository** (each is roughly 100 MB and the workspace rejects that payload). The release workflow in `.github/workflows/release.yml` builds `win32-x64`, `darwin-arm64`, `darwin-x64` and `linux-x64`; pushing a `v*` tag publishes them as GitHub Release assets with `SHA256SUMS.txt`. Cross-built apps are **unsigned and have not been launched on any target desktop OS**; macOS builds need signing/notarisation on a Mac before public distribution, and Windows SmartScreen may warn until signed. Until the repository owner publishes a tagged release, there is no hosted desktop download button to point at — the static ZIP and standalone file above are the real, working downloads today.
+![Meridian — map skills practice that works offline](docs/assets/social-preview.png)
 
 ## Screenshots
+
+Genuine captures from the Chromium suite against the production build, using the fictional sample pack.
 
 | Home | Pack preview |
 | --- | --- |
@@ -34,16 +33,84 @@ Desktop builds are **not committed to this repository** (each is roughly 100 MB 
 | **Standalone practice file** | **Phone layout** |
 | ![Standalone file opened from file://](docs/screenshots/standalone-desktop.png) | ![Home page at 390 px](docs/screenshots/home-phone.png) |
 
-Actual Chromium screenshots from the production build, captured by `scripts/browser-verify.mjs`.
+More: [answer key](docs/screenshots/answer-key-desktop.png) · [help and conventions](docs/screenshots/help-desktop.png).
 
-## What is in a pack
+## Status
 
-- Fictional maps only: six landmarks on a six-by-six grid, one unambiguous north arrow, border labels and a grid-square scale legend.
-- Five skills: four/six-figure grid references (read and locate), four/eight-point compass directions, certified three-figure bearings with a clockwise circular ±2° tolerance, scale bars and ratio scales (exact half-up rounding), and straight-line distance (works without screen-centimetre claims).
-- Deterministic generator and marker versions: `MR-GEN-1`, `MR-MARK-1`, `MR-CONTENT-1`, `MR-ACT-1`.
-- Canonical one-line JSON, SHA-256 digest of the canonical core, strict import that regenerates and compares the entire core, and compact `MR1.` recipes / `#activity=` share links.
-- Teacher tools: save up to 20 packs in browser IndexedDB, board mode, separate worksheet and answer-key print views, JSON and standalone export.
-- Student practice: one question at a time, targeted feedback after mistakes, hints/tools/solution shown recorded separately, honest first-answer summary.
+- Version: **0.1.0 technical preview** — not v1.0, not teacher-reviewed, not classroom-piloted.
+- Repository: <https://github.com/purysho/Meridian>
+- Public demo: **live** at <https://purysho.github.io/Meridian/>, deployed by `.github/workflows/pages.yml`. If the page looks stale after an update, hard-refresh once (Ctrl/Cmd+Shift+R).
+- `npm run verify` passes: typecheck, 51 unit/generator/marking/standalone/corpus tests, 10,000-case geometry corpus, production build, 54 release checks and 23 independent Python checks.
+- Production Chromium suite passes (35/35) against the built PWA: real service-worker install, offline reload, practice flow, print isolation, downloads, `file://` standalone, phone overflow and screenshots.
+- Desktop installers are built natively by `.github/workflows/release.yml`. No `v0.1.0` Release has been published at the time of writing, so the download buttons above are not live until that workflow runs.
+
+## What Meridian does
+
+- Draw fictional 6 × 6 local maps with six landmarks, clear border labels, an unmistakable north arrow and a grid-square scale legend.
+- Build deterministic packs from a preset or custom settings, a seed and a question count of 5, 10 or 15.
+- Practise **grid references** (4- and 6-figure, read and locate), **compass directions** (4- and 8-point), **three-figure bearings** with a clockwise ±2° tolerance, **scale** bars and ratio scales, and **straight-line distance**.
+- Give targeted feedback after a wrong answer instead of only a score; hints, tools and shown solutions are recorded separately from first answers.
+- Use board mode for whole-class questioning, print a student worksheet, and print the answer key as a separate document that never rides along with the worksheet.
+- Share a pack as a compact `MR1.` recipe or `#activity=` link, a canonical JSON file, or a single standalone HTML file that keeps answers in memory only.
+- Save up to 20 packs and practice attempts in this browser’s IndexedDB; nothing is uploaded or synced.
+- Install as a PWA or run the same app in the Electron desktop shell with native printing.
+
+## Install as an app
+
+Meridian is an installable Progressive Web App. Open the [live demo](https://purysho.github.io/Meridian/) or a local `npm run preview`, then use the browser’s **Install app** / **Add to Home Screen** option. The service worker precaches the app shell and reloads offline. The standalone HTML export works without any install: double-click it from a USB stick or shared drive.
+
+### Desktop installers (Windows, macOS, Linux)
+
+The three download buttons at the top point to the latest GitHub Release (`releases/latest/download/…`). They are produced by `.github/workflows/release.yml` on native runners when a version tag such as `v0.1.0` is pushed, or when the workflow is run manually from `main`.
+
+- **Windows** — `Meridian-Windows-Setup.exe` (one-click NSIS installer, per-user, desktop and Start menu shortcuts). It is not code-signed yet, so SmartScreen may show “Windows protected your PC” → **More info → Run anyway**.
+- **macOS** — `Meridian-macOS.dmg` (universal Intel + Apple silicon; ad-hoc signed when no Apple certificate is configured). First launch: right-click the app → **Open**.
+- **Linux** — `Meridian-Linux.AppImage` (x64). Mark it executable once: `chmod +x Meridian-Linux.AppImage`, then double-click or run it.
+
+The desktop shell loads the same offline app from a private `meridian://app/` protocol. It uses a sandboxed renderer, context isolation, no Node integration, denied popups/external navigation, only clipboard-write permission, and no network port. Service worker and release metadata are excluded from the package.
+
+Build locally on the matching operating system with `npm run desktop:build`; the output lands in the git-ignored `release/installers/` folder and is never meant to be committed. `npm run desktop:run` launches the shell from a local build. The cross-platform ZIP packager remains available separately through `npm run desktop:package all`.
+
+> **Honest limits:** Windows, macOS and Linux installers have not been launched on their target desktops by this workspace. macOS distribution needs signing/notarisation on a Mac; Windows SmartScreen may warn until signed. Packaging on Linux is not evidence that a Windows or macOS installer runs.
+
+## Other downloads
+
+- [Static site ZIP](release/meridian-0.1.0-static.zip) — upload the extracted `dist/` folder to any HTTPS static host.
+- [Standalone sample lesson](release/meridian-0.1.0-standalone-sample.html) — one self-contained file for `file://`.
+- [Source ZIP](release/meridian-0.1.0-source.zip) — source, tests, scripts, docs and workflows without `node_modules`, `dist` or release archives.
+- [SHA-256 checksums](release/SHA256SUMS.txt) · [release manifest](release/RELEASE-MANIFEST.json).
+- [GitHub Desktop upload ZIP](release/meridian-0.1.0-github-desktop.zip) — extract one repository folder, add it in GitHub Desktop, commit and publish. `START-HERE-GITHUB-DESKTOP.txt` inside has the steps.
+
+## Data and privacy
+
+Everything runs locally in the browser or desktop package. There are no analytics, accounts, pupil logins, cookies or network calls after load. Library packs and attempts stay in this browser’s IndexedDB; standalone files use memory only and reloading clears the attempt. Browser storage is not necessarily encrypted, so use a private device profile where that matters.
+
+## Quick start
+
+Requires Node 22+ and Python 3.10+.
+
+```bash
+npm ci
+npm run dev                # Vite development server
+npm run verify             # typecheck + tests + production build + release/independent checks
+npm run preview            # serve the production build (if available)
+npm run desktop:run        # build and launch the Electron shell
+npm run desktop:build      # native installer for the current OS (output: release/installers/)
+npm run test:browser       # Playwright Chromium suite (needs browser install)
+```
+
+Browser verification needs a downloaded browser and is kept separate:
+
+```bash
+npm install --no-save playwright@1.56.1
+npx playwright install chromium
+npm run build
+npm run test:browser
+```
+
+On a bare Debian container use `npx playwright install-deps chromium` first. If a browser cannot be installed, rely on `npm run verify` and report browser checks as unverified.
+
+Release archives are rebuilt with `npm run build && python3 scripts/make_release.py`. The standalone template is generated by the build and must never be edited by hand.
 
 ## Conventions worth knowing
 
@@ -51,39 +118,24 @@ Actual Chromium screenshots from the production build, captured by `scripts/brow
 - Scale and ratio questions state their own paper-map premise. No question asks a pupil to measure a centimetre on an unknown screen.
 - Bearings use a certified reduced-slope catalogue and whole degrees; answers are accepted within ±2° clockwise, including across 000°/360°.
 - Distance uses exact integer squared-tick geometry with half-up rounding.
+- Generator and marker versions are pinned: `MR-GEN-1`, `MR-MARK-1`, `MR-CONTENT-1`, `MR-ACT-1`.
+- Imports must be canonical one-line JSON, match the canonical-core SHA-256 digest, and regenerate to the exact same maps and questions.
 
-See [Help and conventions](docs/HELP.md), [Architecture](docs/ARCHITECTURE.md), [Release guide](docs/RELEASE.md), [Traceability](docs/TRACEABILITY.md) and [Handoff](HANDOFF.md).
+## Documentation
 
-## Develop and verify
+- [Help and conventions](docs/HELP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Release guide](docs/RELEASE.md)
+- [GitHub repository settings and description](docs/GITHUB-REPO-SETTINGS.md)
+- [Traceability](docs/TRACEABILITY.md)
+- [Changelog](CHANGELOG.md)
+- [Handoff and publication state](HANDOFF.md)
 
-Requires Node 22+ and Python 3.10+.
+## Licence
 
-```bash
-npm install
-npm run dev             # Vite dev server
-npm run typecheck       # tsc --noEmit
-npm test                # Vitest unit, generator, marking, standalone and 10,000-case corpus tests
-npm run build           # standalone IIFE -> inline template -> hosted Vite build -> sw.js + release-info.json
-npm run test:release    # 54-check static/PWA/standalone release gate
-npm run test:independent # stdlib Python cross-check of the sample pack (23 checks)
-npm run verify          # typecheck + tests + build + release gate + independent check
-```
+[MIT](LICENSE) © 2026 Oliver Mclennan (Purysho). Maps are fictional; do not use Meridian for real navigation or survey work.
 
-Browser verification uses Playwright Chromium and is kept separate because it needs a downloaded browser:
+<!-- purysho-education-collection -->
+## Purysho education collection
 
-```bash
-npm install --no-save playwright@1.56.1
-npx playwright install chromium
-npm run build
-npm run test:browser    # 35 checks: SW, offline reload, board/practice/summary, print isolation, downloads, file:// standalone, phone overflow, screenshots
-```
-
-On a bare Debian container: `npx playwright install-deps chromium`. If a browser cannot be installed, rely on `npm run verify` and report the browser checks as unverified.
-
-Build release archives locally with `npm run build && python3 scripts/make_release.py`. Add `--desktop` after running `npm run desktop:package all` to include Electron ZIPs; run `npm run test:desktop` on a machine with a display to smoke-test the Linux package.
-
-## Privacy, accessibility and licence
-
-Everything runs locally in the browser or desktop package. There are no analytics, accounts, cookies or network calls after load. Library data stays in this browser's IndexedDB; standalone files use memory only. The UI has skip links, labelled controls, visible focus, logical headings, keyboard-operable map questions, reduced-motion support and print styles.
-
-MIT licence. Maps are fictional; do not use Meridian for real navigation or real survey work.
+This project is part of the Purysho educational software portfolio, built around teacher control and practical classroom needs. Explore the [classroom tool catalogue](https://purysho.github.io/#tools) or the [developer portfolio](https://github.com/purysho). Consult this repository’s own licence, release notes and limitations before deployment.

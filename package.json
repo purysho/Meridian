@@ -3,7 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Free, offline-capable fictional-map practice for grid references, compass directions, bearings, scale and distance.",
+  "description": "Meridian — free, offline map skills practice on fictional local maps, by Purysho.",
+  "homepage": "https://purysho.github.io/Meridian/",
+  "author": "Oliver Mclennan (Purysho)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/purysho/Meridian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/purysho/Meridian/issues"
+  },
+  "main": "desktop/main.cjs",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -19,6 +29,8 @@
     "test:release": "node scripts/verify-release.mjs",
     "test:independent": "python3 scripts/independent_verify.py",
     "icons": "python3 scripts/make-icons.py",
+    "desktop:run": "npm run build && electron desktop/main.cjs",
+    "desktop:build": "npm run build && electron-builder --publish never",
     "desktop:package": "node scripts/package-desktop.mjs all",
     "test:desktop": "electron desktop/stage/main.cjs --smoke-test",
     "release:archives": "python3 scripts/make_release.py",
@@ -28,6 +40,7 @@
     "@electron/packager": "^20.3.1",
     "@types/node": "^24.0.0",
     "electron": "^45.8.3",
+    "electron-builder": "26.18.0",
     "typescript": "^5.9.0",
     "vite": "^7.0.0",
     "vitest": "^4.0.0"

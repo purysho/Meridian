@@ -160,14 +160,18 @@ the large unsigned desktop binaries.
    links, screenshots and GitHub Pages workflow to be available to everyone.
 6. On GitHub, open Settings > Pages and set Source to GitHub Actions. The
    included pages.yml workflow then publishes the hosted app from main.
-7. To build desktop downloads, open the Actions tab, run "Build release assets",
-   or publish a v{version} tag/release. Download the resulting release assets,
-   verify SHA256SUMS.txt, and only then add desktop download buttons to README.
+7. Open the Actions tab and run "Build desktop installers" on main. It builds
+   Meridian-Windows-Setup.exe, Meridian-macOS.dmg and Meridian-Linux.AppImage
+   on native runners, then publishes the v{version} GitHub Release with those
+   assets and SHA256SUMS.txt. The README download buttons use
+   releases/latest/download and become live as soon as that Release exists.
+   Alternatively push a v{version} tag whose version matches package.json.
 
-The desktop builds produced by that workflow are unsigned cross-builds. Test
-them on each target operating system and sign them before public distribution.
-Nothing is pushed or published until you click Publish repository in GitHub
-Desktop.
+The installers are unsigned or ad-hoc signed until certificates are configured.
+Run them on each target operating system and sign them before wider public
+distribution. Also paste the repository description from
+docs/GITHUB-REPO-SETTINGS.md into the GitHub About panel. Nothing is pushed or
+published until you click Publish repository in GitHub Desktop.
 """
 
 

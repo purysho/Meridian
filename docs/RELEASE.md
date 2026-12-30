@@ -1,34 +1,53 @@
 # Release guide — v0.1.0 technical preview
 
-## What a release contains
+## Desktop installers (one-click downloads)
 
-- `meridian-0.1.0-static.zip`: complete `dist/` PWA and static site (hosted entry `index.html`).
-- `meridian-0.1.0-standalone-sample.html`: sample lesson embedded into the standalone template, ready for `file://`.
-- `meridian-0.1.0-source.zip`: source, tests, scripts, docs, screenshots and sample files without `node_modules`, `dist` or release archives.
-- Optional desktop archives from `python3 scripts/make_release.py --desktop` after `npm run desktop:package all`: `Meridian-0.1.0-win32-x64.zip`, `Meridian-0.1.0-darwin-arm64.zip`, `Meridian-0.1.0-darwin-x64.zip`, `Meridian-0.1.0-linux-x64.zip`.
-- `SHA256SUMS.txt` and `RELEASE-MANIFEST.json`.
+`electron-builder.yml` defines three native installer targets, and `.github/workflows/release.yml` builds each one on its matching runner:
 
-## Commands
+| Platform | Runner | Output in `release/installers/` | README download name |
+| --- | --- | --- | --- |
+| Windows x64 | `windows-latest` | one-click per-user NSIS installer | `Meridian-Windows-Setup.exe` |
+| macOS universal | `macos-15-intel` | DMG with Intel + Apple silicon slices | `Meridian-macOS.dmg` |
+| Linux x64 | `ubuntu-22.04` | AppImage | `Meridian-Linux.AppImage` |
+
+Installer jobs run `npm ci`, `npm run build`, then `npx electron-builder <platform> --publish never` with `CSC_IDENTITY_AUTO_DISCOVERY=false`, and upload the named artifact. When all three succeed, the release job downloads them, writes `SHA256SUMS.txt`, and publishes a GitHub Release:
+
+- tag push `v0.1.0` (must match `package.json`), or
+- manual **Actions → Build desktop installers → Run workflow** on `main`, which publishes `v<package.json version>`.
+
+The README buttons use `https://github.com/purysho/Meridian/releases/latest/download/<asset>`, so they work as soon as that Release exists. Before then they lead to GitHub’s “Not Found” page; the README says so explicitly.
+
+Local installer build on the matching OS:
 
 ```bash
 npm ci
-npm run verify
-npm run build
-python3 scripts/make_release.py                  # static, standalone, source, checksums
-npm run desktop:package all                      # Electron cross-builds (large)
-python3 scripts/make_release.py --desktop        # also zips desktop folders
+npm run desktop:build          # runs build, then electron-builder --publish never
 ```
 
-`npm run test:browser` needs Playwright Chromium and is documented in the README.
+Output goes to the git-ignored `release/installers/` directory. Never commit installers.
+
+## Static, standalone and source archives
+
+`python3 scripts/make_release.py` (after `npm run build`) writes:
+
+- `meridian-0.1.0-static.zip`: complete `dist/` PWA and static site.
+- `meridian-0.1.0-standalone-sample.html`: sample lesson embedded into the standalone template, ready for `file://`.
+- `meridian-0.1.0-source.zip`: source, tests, scripts, `.github` workflows, docs, screenshots and samples without `node_modules`, `dist` or release archives.
+- `meridian-0.1.0-github-desktop.zip`: one repository folder to extract and publish from GitHub Desktop, including `.github` and the `release/` downloads linked from README.
+- `SHA256SUMS.txt`, `RELEASE-MANIFEST.json` and `meridian-0.1.0-github-desktop.zip.sha256`.
+
+The older cross-platform ZIP packager (`npm run desktop:package all`) remains available for unpacked folders under `release/desktop-unpacked/`. It is not the one-click installer path used by the README buttons.
 
 ## Signing and target-OS testing
 
-Electron packages produced on Linux with `@electron/packager` are unsigned. Windows SmartScreen may warn; macOS requires signing/notarisation on a Mac; Linux packages need a display-enabled smoke test (`npm run test:desktop`). Packaging success on Linux is not evidence that the binary launches on Windows or macOS. Never describe these builds as signed, audited or classroom-tested.
+All current installers are unsigned cross-builds or ad-hoc signed. Windows SmartScreen may warn; macOS needs signing/notarisation on a Mac for a clean first launch; Linux AppImages need `chmod +x` and a display-enabled launch test. Packaging success on a runner is not evidence that the app launches on that OS. Never describe these builds as signed, audited, classroom-tested or v1.0.
+
+Run `npm run test:desktop` on a machine with a display to smoke-test the staged Linux package. Use GitHub encrypted secrets or host signing settings for certificates; never commit them.
 
 ## Publication (owner action only)
 
-`.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on pushes to `main` or manual dispatch. `.github/workflows/release.yml` builds and uploads artifacts on manual dispatch and attaches archives/checksums to a GitHub Release on `v*` tags. No tag, release, push or deployment is performed by the assistant. Use GitHub encrypted secrets/host settings for any signing credentials; never commit them.
+`.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on pushes to `main`, tags, or manual dispatch. `.github/workflows/release.yml` handles installers and the GitHub Release. No push, tag, release or deployment is performed by the assistant.
 
 ## Rollback
 
-Service workers are content-hashed (`meridian-v0.1.0-<12hex>`); activating a new build deletes older `meridian-` caches. To roll back a static host, redeploy the previous static ZIP; clients receive the previous worker on next visit/reload.
+Service workers are content-hashed (`meridian-v0.1.0-<12hex>`); activating a new build deletes older `meridian-` caches. Redeploying a previous static ZIP rolls clients back on their next visit. For a bad installer release, delete or mark the GitHub Release as a draft and publish a corrected tag/version.
